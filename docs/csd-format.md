@@ -1,13 +1,17 @@
 # Cheatsheet Data Format (.csd)
 
-**Package:** `cheatsheet 0.1` (`lib/tm/cheatsheet-0.1.tm`)
+**Adapter package:** `cheatsheet 0.1` (`lib/tm/cheatsheet-0.1.tm`),
+which forwards to `docir::csdSource` and the docir tile renderers.
 
 A `.csd` file is a plain Tcl dict describing one cheat sheet page.
-Layout and rendering are handled by the `cheatsheet` package or
-`csd_to_html.tcl` — the `.csd` file contains only data.
+Layout and rendering are handled by docir (`docir::tilepdf`,
+`docir::tilehtml`, `docir::tilemd`) via the cheatsheet adapter or
+by calling the docir APIs directly — the `.csd` file contains only
+data.
 
-No `package require`, no `set`, no proc calls. The file is read
-with `read` and used directly as a Tcl dict.
+The file is read by `csdload::load` (in a safe Tcl interpreter), so
+comments and `set` statements in the file head are allowed. No
+`package require` and no procedure calls in the file body.
 
 ---
 
@@ -62,7 +66,7 @@ Each row is a Tcl list wrapped in outer `{...}`:
 
 | Field | Description |
 |-------|-------------|
-| `{label}` | Identifier in braces. Multi-word labels work directly: `{nicht mischen}` — no double braces needed. |
+| `{label}` | Identifier in braces. Multi-word labels work directly: `{do not mix}` — no double braces needed. |
 | `{value}` | Description or code snippet, always brace-quoted. |
 | `mono` | Optional override: `1` = Courier, `0` = Helvetica. Omit to use section default. |
 
@@ -218,36 +222,35 @@ Layout constants (adjust with `cheatsheet::setStyle`):
 
 ## Public API
 
+The cheatsheet adapter wraps the docir pipeline. For typical use:
+
 ```tcl
 package require cheatsheet 0.1
 
 # Load a .csd file
-proc loadCsd {path} {
-    set f [open $path r]
-    fconfigure $f -encoding utf-8
-    set d [read $f]; close $f
-    return [string trim $d]
-}
+set d [csdload::load csdata/csd/mysheet.csd]
 
-# Single sheet -> one PDF page
-cheatsheet::fromDict  output.pdf [loadCsd csdata/csd/mysheet.csd]
+# Single sheet → one PDF page
+cheatsheet::fromDict  output.pdf $d
 
-# Multiple sheets -> one PDF (one page each)
-cheatsheet::fromDicts output.pdf [list [loadCsd a.csd] [loadCsd b.csd]]
+# Multiple sheets → one PDF (one page each)
+cheatsheet::fromDicts output.pdf [list $d1 $d2 $d3]
 
-# Render into existing pdf4tcl object
+# Render into an existing pdf4tcl object
 set pdf [pdf4tcl::new %AUTO% -paper a4 -orient true]
-cheatsheet::render $pdf [loadCsd csdata/csd/mysheet.csd]
+cheatsheet::render $pdf $d
 $pdf write -file output.pdf
 $pdf destroy
 
-# Adjust layout
+# Adjust layout (forwarded to ::docir::tilepdf::Style)
 cheatsheet::setStyle val_off 70 col_w 290
-cheatsheet::fromDict output.pdf [loadCsd csdata/csd/mysheet.csd]
+cheatsheet::fromDict output.pdf $d
 
 # Query current layout
 set style [cheatsheet::getStyle]
 ```
+
+For direct docir use see [`cheatsheet.md`](cheatsheet.md).
 
 ---
 

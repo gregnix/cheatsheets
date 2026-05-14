@@ -1,114 +1,145 @@
-# Cheatsheet App
+# cheatsheets
 
-Cheat Sheets aus `.csd`-Quelldateien in `csdata/csd/` erzeugen.
+Tools and data for generating Tcl/Tk cheat sheets from `.csd` source
+files. Output formats: PDF, HTML, and Markdown.
 
-## Architektur (seit 2026-05-13)
+## Overview
 
-Cheatsheets ist seit Mai 2026 ein **Adapter-Repo zu docir**. Format-
-Definition (CSD-Syntax), Datenkorpus (495 CSDs), Werkzeuge und CLI
-leben hier; der Renderer-Code wohnt in [docir](../docir/).
+This repository is an **adapter on top of [docir](../docir/)**. The
+CSD format definition, data corpus, command-line tools, and GUI editor
+live here; the actual rendering code lives in docir's tile-renderer
+family (`docir::tilepdf`, `docir::tilehtml`, `docir::tilemd`).
 
 ```
 .csd file
-  |
-  v   csdload::load           (CSD-Reader, lokales lib/csdload.tcl)
-  |
-  v   docir::csd::toSheets    (CSD -> Sheets, docir/lib/tm/docir/csdSource-0.1.tm)
-  |
-  +-> docir::tilepdf::renderSheets   -> PDF
-  +-> docir::tilehtml::renderSheets  -> HTML
-  +-> docir::tilemd::renderSheets    -> Tile-MD
+  │
+  ▼   csdload::load              (CSD reader, local lib/csdload.tcl)
+  │
+  ▼   docir::csd::toSheets       (CSD → Sheets, in docir)
+  │
+  ├─► docir::tilepdf::renderSheets  → PDF
+  ├─► docir::tilehtml::renderSheets → HTML
+  └─► docir::tilemd::renderSheets   → Markdown
 ```
 
-Die `cheatsheet`-Library (`lib/tm/cheatsheet-0.1.tm`) ist nur noch ein
-84-LOC-Adapter; der PDF-Renderer ist `docir::tilepdf` (mit Pagination-Fix,
-Unicode-Fonts und Themes). `csd_to_html.tcl` ruft `docir::tilehtml`,
-`csd_to_pdf.tcl` ruft die `cheatsheet`-Wrapper-API die wiederum
-`docir::tilepdf` ruft.
+The `cheatsheet` library (`lib/tm/cheatsheet-0.1.tm`) is now an 84-line
+adapter. Bug fixes and features added to docir's tile renderers (light/
+dark themes, 1–4 column HTML output, code-intro and image section types,
+mixed-font inline markup) automatically apply here.
 
-**Vorteil:** Bugfixes/Features in docir's Tile-Renderer-Family (light/dark
-Themes, 1-4 Spalten in HTML, code-intro und image Section-Typen, Mixed-
-Font-Inline-Markup) sind automatisch hier verfuegbar.
+## Output Formats
 
-## Ausgabeformate
+| Script | Output | Renderer |
+|--------|--------|----------|
+| `app/csd_to_pdf.tcl`  | PDF (2-column) | `docir::tilepdf` via cheatsheet adapter |
+| `app/csd_to_html.tcl` | HTML (1–4 columns, themes) | `docir::tilehtml` |
 
-| Skript | Ausgabe | Renderer |
-|--------|---------|----------|
-| `csd_to_pdf.tcl`  | PDF (2-spaltig) | docir::tilepdf via cheatsheet |
-| `csd_to_html.tcl` | HTML (1-4 Spalten, Themes) | docir::tilehtml |
-
-`csd_to_html.tcl` kennt jetzt zusaetzliche Optionen:
+`csd_to_html.tcl` accepts theme and column options:
 
 ```bash
 tclsh app/csd_to_html.tcl --theme dark pack.csd
 tclsh app/csd_to_html.tcl --theme solarized --columns 3 auto/
 ```
 
-Themes: `light` (default), `dark`, `auto`, `solarized`, `sepia`.
+Available themes: `light` (default), `dark`, `auto`, `solarized`, `sepia`.
 
-## GUI
+## GUI Editor
 
 ```bash
-wish app/csd_editor.tcl           # neues Dokument
-wish app/csd_editor.tcl csdata/csd/pack.csd  # vorhandene Datei öffnen
+wish app/csd_editor.tcl                       # new document
+wish app/csd_editor.tcl csdata/csd/pack.csd   # open existing file
 ```
 
-Funktionen: Section anlegen/löschen/verschieben, alle 4 Typen (table/code/hint/list),
-mono-Default pro Section, HTML/PDF direkt aus der GUI erzeugen.
+Features: create / delete / reorder sections, all four section types
+(table / code / hint / list), monospace default per section, direct
+HTML / PDF export from the GUI.
 
 ## Quickstart
 
 ```bash
-# HTML für alle .csd  (Ausgabe: out/html/)
+# HTML for all .csd files                 (output: out/html/)
 tclsh app/csd_to_html.tcl
 
-# HTML für eine Datei
+# HTML for a single file
 tclsh app/csd_to_html.tcl pack.csd
 
-# PDF für alle .csd  (Ausgabe: out/)
+# PDF for all .csd files                  (output: out/)
 tclsh app/csd_to_pdf.tcl
 ```
 
-## Neues Cheatsheet
+## Creating a New Cheatsheet
 
-1. `csdata/csd/_TEMPLATE.csd` kopieren und umbenennen
-2. Inhalt eintragen — Format: [`../docs/csd-format.md`](../docs/csd-format.md)
-3. HTML oder PDF generieren
+1. Copy `csdata/csd/_TEMPLATE.csd` and rename it.
+2. Fill in the content. Format reference: [`docs/csd-format.md`](docs/csd-format.md).
+3. Render to HTML or PDF.
 
-## Hilfsskripte
+## Auxiliary Scripts
 
-| Skript | Funktion |
-|--------|----------|
-| `csd_migrate.tcl` | Alte .csd auf neues Format migrieren |
-| `measure_csd_height.tcl` | Spaltenverteilung analysieren |
-| `simulate_columns.tcl` | Pagination ohne pdf4tcl simulieren (ALT-Renderer vs. NEU) |
+| Script | Purpose |
+|--------|---------|
+| `app/csd_migrate.tcl` | Migrate old-format `.csd` files to the current format |
+| `app/measure_csd_height.tcl` | Analyze column distribution |
+| `app/simulate_columns.tcl` | Simulate pagination without pdf4tcl (legacy vs. current renderer) |
 
-## Auto-generierte Cheatsheets (`auto/`)
+## Auto-Generated Cheatsheets (`auto/`)
 
-Wenn ein Tool wie `tcltk-manindex/tools/sync-to-cheatsheets.tcl` Auto-Cheatsheets
-aus Manpages ableitet, landen sie in `auto/`. Diese Dateien sind komplettes Tcl
-und enthalten oft einen Kommentar-Header (`# AUTO-GENERATED`). Beide Renderer
-(`csd_to_html.tcl`, `csd_to_pdf.tcl`) erkennen Verzeichnisse als Argument:
+Cheatsheets derived from Tcl/Tk manpages by the sibling tool
+`tcltk-manindex/tools/sync-to-cheatsheets.tcl` are placed in `auto/`.
+These files are full Tcl and carry a `# AUTO-GENERATED` header.
+Both renderers accept directory arguments:
 
 ```bash
-tclsh app/csd_to_html.tcl auto/             # alle Auto-Cheatsheets als HTML
-tclsh app/csd_to_pdf.tcl  auto/             # ... oder als PDF
+tclsh app/csd_to_html.tcl auto/    # render all auto-cheatsheets as HTML
+tclsh app/csd_to_pdf.tcl  auto/    # render all auto-cheatsheets as PDF
 ```
 
-## Dokumentation
+To edit an auto-generated cheatsheet manually, copy it to
+`csdata/csd/<name>.csd` and adjust there.
 
-- [`../docs/csd-format.md`](../docs/csd-format.md) — CSD-Format Referenz
-- [`../docs/cheatsheet.md`](../docs/cheatsheet.md) — Renderer, Changelog
+## Documentation
 
-## Lizenz
+- [`docs/csd-format.md`](docs/csd-format.md) — CSD format reference
+- [`docs/cheatsheet.md`](docs/cheatsheet.md) — Renderer architecture and API
+- [`docs/cheatsheets-repo-bug-reports.md`](docs/cheatsheets-repo-bug-reports.md) — Historical bug reports (resolved)
 
-Dual-License (analog zum [tcltk-glossary](../tcltk-glossary/)):
+## Repository Layout
 
-| Teil | Lizenz |
-|------|--------|
-| Code (`app/*.tcl`, Renderer, Helper) | **MIT** — siehe [`LICENSE`](LICENSE) |
-| Cheatsheet-Inhalte (`csdata/csd/*.csd`, HTML/PDF-Renderings) | **CC BY 4.0** — siehe [`LICENSE-CONTENT.txt`](LICENSE-CONTENT.txt) |
-| Tcl/Tk-Code-Beispiele in den Cheatsheets | **CC0 1.0** (Public Domain) |
+```
+app/                  Command-line tools and GUI editor
+auto/                 Auto-generated cheatsheets from Tcl/Tk manpages
+csdata/csd/           Handcrafted cheatsheet source files
+docs/                 Format reference and architecture notes
+lib/                  Local CSD loader (csdload)
+lib/tm/               cheatsheet adapter package
+out/                  Build output (gitignored)
+tests/                Smoke tests
+```
 
-Copyright (c) 2025-2026 Gregor Ebbing.
+## Dependencies
 
+| Package | Required for | Source |
+|---------|--------------|--------|
+| `docir`             | Core rendering | [docir](../docir/) |
+| `docir::tilepdf`    | PDF output     | docir |
+| `docir::tilehtml`   | HTML output    | docir |
+| `docir::csdSource`  | CSD → Sheets   | docir |
+| `pdf4tcl` 0.9.4.25+ | PDF rendering  | external |
+| Tcl/Tk 8.6 or 9.x   | Runtime        | external |
+
+## License
+
+Multi-license:
+
+| Component | License |
+|-----------|---------|
+| Code (`app/`, `lib/`) | **MIT** — see [`LICENSE`](LICENSE) |
+| Cheatsheet content (`csdata/csd/`, `auto/`) | **Tcl License** (BSD-style) — see [`LICENSE.tcl`](LICENSE.tcl) |
+| Tcl/Tk code examples within cheatsheets | **CC0 1.0** (Public Domain) |
+
+All cheatsheet content (both handcrafted and auto-generated) is
+distributed under the Tcl License — a permissive BSD-style license
+that allows redistribution and modification provided copyright notices
+are preserved. See [`LICENSE-CONTENT.txt`](LICENSE-CONTENT.txt) for
+details and acknowledgments.
+
+Copyright (c) 2025–2026 Gregor Ebbing.

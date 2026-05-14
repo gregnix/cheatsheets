@@ -1,24 +1,32 @@
-# cheatsheets-Repo Bug-Reports
+# Historical Bug Reports
 
-Entdeckt durch tcltk-manindex Stresstest gegen 428 auto-generierte .csd.
+Bugs identified by stress-testing `tcltk-manindex` against 428
+auto-generated `.csd` files. Both reports are **resolved** as noted
+in the changelog entries for 2026-05-12 and 2026-05-13.
 
-## Bug #1: PDF-Renderer wirft leere Seiten bei zu langen Sections
+This document is preserved as a historical record of the issues and
+their root causes.
 
-**Status:** RESOLVED in `lib/tm/cheatsheet-0.1.tm` (CHANGELOG 2026-05-12).
-`_renderSection` nimmt jetzt `yVar`/`colVar` per `upvar` und splittet
-lange Tabellen/Listen ueber Spalten. `cheatsheet::render` ohne den
-24-iter-Spinning-Loop. Verifikation via `app/simulate_columns.tcl`.
+---
 
-**Datei:** `lib/tm/cheatsheet-0.1.tm` -- proc `cheatsheet::render`
-**Schwere:** Major -- jede Section mit > ~30 Zeilen Inhalt erzeugt 12 leere Seiten
+## Bug #1: PDF renderer produced blank pages for long sections
 
-**Symptom:**
-Eine cheatsheet mit einer langen Subcommands-Tabelle (z.B. canvas mit 55
-Subcommands, info mit 80, text mit 73) wird gerendert als PDF mit 12+ leeren
-Seiten, das eigentliche Content erscheint erst auf Seite 13.
+**Status:** RESOLVED in `lib/tm/cheatsheet-0.1.tm`
+(see changelog 2026-05-12). `_renderSection` now takes `yVar` / `colVar`
+via `upvar` and splits long tables/lists across columns.
+`cheatsheet::render` no longer has the 24-iteration spinning loop.
+Validation: `app/simulate_columns.tcl`.
 
-**Ursache:**
-In `cheatsheet::render`:
+**File:** `lib/tm/cheatsheet-0.1.tm` — proc `cheatsheet::render`
+**Severity:** Major — any section with more than ~30 content rows
+produced 12 blank pages.
+
+**Symptom:** a cheatsheet with a long subcommands table (for example,
+`canvas` with 55 subcommands, `info` with 80, `text` with 73) rendered
+as a PDF with 12+ blank pages, with the actual content appearing only
+on page 13.
+
+**Cause:** in `cheatsheet::render`:
 
 ```tcl
 foreach section $sections {
@@ -31,62 +39,70 @@ foreach section $sections {
 }
 ```
 
-Wenn `$need` (geschaetzte Section-Hoehe) groesser ist als
-`$C(y_max) - $C(y_start)` (verfuegbare Spalten-Hoehe), passt die Section
-in KEINE Spalte. Die for-Schleife versucht 24x neue Spalte/Seite,
-jede Iteration ist zwecklos (es passt nirgends), nach 24 Iterationen
-gibt sie auf und rendert trotzdem. Resultat: 12-13 leere Seiten.
+When `$need` (estimated section height) exceeds
+`$C(y_max) - $C(y_start)` (available column height), the section fits
+in no column. The `for` loop tried 24 times to start a new column / page;
+each iteration was futile because the section never fit anywhere.
+After 24 iterations it gave up and rendered anyway. Result: 12–13
+blank pages.
 
 **Reproducer:**
-- Eine .csd erzeugen mit einer `type table` Section, die >30 Rows hat
-- `tclsh app/csd_to_pdf.tcl meine.csd` -> PDF mit vielen leeren Seiten
 
-**Loesung A (Renderer-Fix):**
-Lange Sections ueber Spalten-/Seitengrenzen hinweg splitten. Konkret:
-in `_renderSection` Schleife pro Row pruefen ob noch Platz ist, ansonsten
-`_col` aufrufen und Header der Section auf der naechsten Spalte
-wiederholen.
+- Create a `.csd` with a `type table` section containing >30 rows.
+- `tclsh app/csd_to_pdf.tcl mysheet.csd` → PDF with many blank pages.
 
-**Loesung B (Caller-side):**
-Lange Sections schon im .csd-Erzeuger in mehrere kleine Sections splitten,
-z.B. `Subcommands (1/3)`, `Subcommands (2/3)`, `Subcommands (3/3)`.
+**Solution A (renderer fix):** split long sections across column / page
+boundaries. Specifically, `_renderSection` checks per row whether
+space remains; if not, it calls `_col` itself and repeats the section
+title on the next column.
 
-tcltk-manindex 0.3.4 verwendet Loesung B als Workaround (chunkSize=25
-Rows pro Subcommand-Section). Loesung A waere die saubere Loesung.
+**Solution B (caller side):** split long sections in the `.csd` source
+into smaller sections (e.g., `Subcommands (1/3)`, `Subcommands (2/3)`,
+`Subcommands (3/3)`).
 
-## Bug #2: PDF-Renderer zeigt `?` statt Unicode-Zeichen
+`tcltk-manindex` 0.3.4 used Solution B as a workaround
+(`chunkSize = 25` rows per subcommands section). Solution A is the
+clean fix and was adopted in the cheatsheet renderer.
 
-**Status:** RESOLVED in `lib/tm/cheatsheet-0.1.tm` (CHANGELOG 2026-05-12).
-`_setupFonts` registriert Unicode-TTFs (DejaVu Sans/Mono via
-`loadBaseTrueTypeFont` + `createFontSpecCID`). Default `fontMode=strict`:
-fehlende TTF erroriert mit klarer Meldung. `warn`/`silent`-Modi fuer
-opt-in-Fallback verfuegbar (`cheatsheet::setStyle -fontMode ...`).
+---
 
-**Datei:** `app/csd_to_pdf.tcl` -- pdf4tcl-Setup
-**Schwere:** Minor -- visueller Defekt, kein Daten-Verlust
+## Bug #2: PDF renderer showed `?` instead of Unicode characters
 
-**Symptom:**
-Manpages mit Unicode-Zeichen wie `→` (U+2192) oder andere non-ASCII
-zeigen im PDF `?`. Im HTML-Renderer (csd_to_html.tcl) korrekt.
+**Status:** RESOLVED in `lib/tm/cheatsheet-0.1.tm`
+(see changelog 2026-05-12). `_setupFonts` registers Unicode TTFs
+(DejaVu Sans / Mono via `loadBaseTrueTypeFont` +
+`createFontSpecCID`). Default `fontMode = strict`: missing TTF
+produces a clear error. `warn` / `silent` modes available for opt-in
+fallback (`cheatsheet::setStyle -fontMode ...`).
 
-**Beispiele:**
-- `apply-auto.csd`: enthaelt `→ 1:a 2:bb 3:ccc 4:dddd` -> PDF zeigt `? 1:a...`
-- `abstract-auto.csd`: `→ prints` -> PDF zeigt `? prints`
+**File:** `app/csd_to_pdf.tcl` — pdf4tcl setup
+**Severity:** Minor — visual defect, no data loss.
 
-**Ursache:**
-pdf4tcl-Standard-Fonts (Helvetica, Courier u.s.w.) sind WinAnsi-Encoded
-und enthalten kein U+2192. Der `cheatsheet::_setupFont`-Code (falls
-vorhanden) muesste einen Unicode-faehigen Font verwenden oder ein
-CIDFont (`pdf4tcl::createBaseFont`/`createBaseTrueTypeFont`).
+**Symptom:** manpages containing Unicode characters such as `→`
+(U+2192) or other non-ASCII appeared as `?` in the PDF output. The
+HTML renderer (`csd_to_html.tcl`) rendered them correctly.
 
-**Loesungs-Skizze:**
+**Examples:**
+
+- `apply-auto.csd`: contains `→ 1:a 2:bb 3:ccc 4:dddd` → PDF showed
+  `? 1:a...`
+- `abstract-auto.csd`: `→ prints` → PDF showed `? prints`
+
+**Cause:** the standard pdf4tcl fonts (Helvetica, Courier, etc.) are
+WinAnsi-encoded and do not contain U+2192. The cheatsheet renderer
+needed a Unicode-capable font registered via
+`pdf4tcl::createBaseTrueTypeFont` (or, in newer pdf4tcl versions, the
+combined `loadBaseTrueTypeFont` + `createFontSpecCID` pipeline).
+
+**Resolution outline:**
+
 ```tcl
-# In setup-Phase (vor render):
+# During setup (before render):
 $pdf createBaseTrueTypeFont MyFont /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
-# oder fuer alle Pages global:
+# or for all pages globally:
 $pdf createBaseFont -encoding utf-8 ...
 ```
 
-Konkret muss recherchiert werden welche TrueType-Fonts in der pdf4tcl-Version
-unterstuetzt werden und wie sie cheatsheet-renderingseitig eingehaengt
-werden ohne dass die anderen Cheatsheets brechen.
+In practice the fix used `loadBaseTrueTypeFont` plus
+`createFontSpecCID` for proper integration with `setFont`. See
+changelog 2026-05-12 (Fixes 3 and 4) for the full root-cause analysis.

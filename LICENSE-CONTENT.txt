@@ -1,31 +1,30 @@
 CHEATSHEET CONTENT LICENSE
 ==========================
 
-The content of these Tcl/Tk cheatsheets (the `.csd` source files in
-`csdata/csd/` -- including section titles, descriptions, tables,
-explanations, and prose hints) is licensed under the
+The cheatsheet content of this repository -- including
 
-  Creative Commons Attribution 4.0 International License (CC BY 4.0)
+  csdata/csd/*.csd       (handcrafted cheatsheets)
+  auto/*.csd             (auto-generated condensations of Tcl/Tk manpages)
+  HTML and PDF renderings of the above
 
-You are free to:
+-- is distributed under the Tcl License (BSD-style permissive license).
+The full license text is in LICENSE.tcl.
 
-  * Share — copy and redistribute the material in any medium or format
-  * Adapt — remix, transform, and build upon the material for any
-    purpose, even commercially.
+Under the Tcl License you may:
 
-Under the following terms:
+  * use, copy, modify, distribute, and license the cheatsheets and
+    their renderings for any purpose
 
-  * Attribution — You must give appropriate credit, provide a link
-    to the license, and indicate if changes were made. You may do so
-    in any reasonable manner, but not in any way that suggests the
-    licensor endorses you or your use.
+provided that:
 
-  * No additional restrictions — You may not apply legal terms or
-    technological measures that legally restrict others from doing
-    anything the license permits.
+  * existing copyright notices are retained in all copies
+  * the Tcl License notice (LICENSE.tcl) is included verbatim in
+    any distribution
 
-Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
-Summary:           https://creativecommons.org/licenses/by/4.0/
+No written agreement, license, or royalty fee is required.
+
+Tcl License source:
+  https://www.tcl-lang.org/software/tcltk/license.html
 
 
 CODE EXAMPLES
@@ -41,11 +40,15 @@ used freely without attribution.
 ACKNOWLEDGMENTS
 ===============
 
-Some descriptions and command summaries in these cheatsheets draw on
-terminology and wording from the official Tcl/Tk documentation, which
-is distributed under the "Tcl License" (a BSD-style permissive license).
+The auto-generated cheatsheets under `auto/` are condensations of
+the official Tcl/Tk manpages, produced by the tooling in the sibling
+repository `tcltk-manindex`. They are derivative works of the Tcl/Tk
+documentation and are licensed under the Tcl License above.
 
-The following copyright notices apply to that material:
+Some descriptions and command summaries in the handcrafted
+cheatsheets (`csdata/csd/`) also draw on terminology and wording
+from the official Tcl/Tk documentation. The following copyright
+notices apply to that material:
 
   Copyright (c) Regents of the University of California
   Copyright (c) Sun Microsystems, Inc.
@@ -56,9 +59,6 @@ The following copyright notices apply to that material:
 The Tcl License grants free use, modification, and redistribution
 of the Tcl/Tk software and its documentation, requiring only that
 copyright notices are preserved.
-
-Full Tcl License text:
-  https://www.tcl-lang.org/software/tcltk/license.html
 
 
 pdf4tcl REFERENCES
@@ -96,7 +96,7 @@ without explicit licensing. The Tranter card was used only as a
 high-level structural reference; all content (descriptions, examples,
 caveats, modern commands such as dict / lmap / try / apply / coroutine /
 ttk / Tcl-9 features) is freshly written for current versions and is
-covered by the CC BY 4.0 terms above.
+covered by the Tcl License above.
 
 
 CHEATSHEET TOOLS
@@ -107,6 +107,6 @@ csd_to_html.tcl, csd_editor.tcl, csd_migrate.tcl, and other helpers
 under `app/`) are licensed separately under the MIT License -- see
 the LICENSE file in this repository.
 
-Content (this file)   → CC BY 4.0
-Code examples         → CC0 1.0 (public domain)
-Code (LICENSE)        → MIT
+Cheatsheet content (csdata/, auto/)  -> Tcl License (BSD-style)
+Code examples in cheatsheets         -> CC0 1.0 (public domain)
+Code (LICENSE)                       -> MIT
