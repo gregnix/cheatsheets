@@ -1,0 +1,22 @@
+# Build-Output -- werden lokal generiert, keine Repo-Versionierung
+out/html/
+out/pdf/
+
+# NICHT ignoriert (Release-Artefakte / kuratierte Daten):
+#   auto/        -- Auto-Cheatsheets aus tcltk-manindex (mit INDEX.md)
+#   csdata/csd/  -- handgepflegte Cheatsheet-Quellen
+#   docs/        -- Doku
+#   *.csd        -- Quellformat, ueberall checked-in
+
+# Editor / OS
+*~
+*.swp
+.DS_Store
+Thumbs.db
+
+# Tcl-Backup
+*.bak
+*.orig
+
+# Logs
+*.log

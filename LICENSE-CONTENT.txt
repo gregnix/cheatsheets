@@ -1,0 +1,112 @@
+CHEATSHEET CONTENT LICENSE
+==========================
+
+The content of these Tcl/Tk cheatsheets (the `.csd` source files in
+`csdata/csd/` -- including section titles, descriptions, tables,
+explanations, and prose hints) is licensed under the
+
+  Creative Commons Attribution 4.0 International License (CC BY 4.0)
+
+You are free to:
+
+  * Share — copy and redistribute the material in any medium or format
+  * Adapt — remix, transform, and build upon the material for any
+    purpose, even commercially.
+
+Under the following terms:
+
+  * Attribution — You must give appropriate credit, provide a link
+    to the license, and indicate if changes were made. You may do so
+    in any reasonable manner, but not in any way that suggests the
+    licensor endorses you or your use.
+
+  * No additional restrictions — You may not apply legal terms or
+    technological measures that legally restrict others from doing
+    anything the license permits.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+
+CODE EXAMPLES
+=============
+
+Tcl/Tk code snippets shown as examples within cheatsheet entries are
+released to the public domain under CC0 1.0 Universal. They may be
+used freely without attribution.
+
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ACKNOWLEDGMENTS
+===============
+
+Some descriptions and command summaries in these cheatsheets draw on
+terminology and wording from the official Tcl/Tk documentation, which
+is distributed under the "Tcl License" (a BSD-style permissive license).
+
+The following copyright notices apply to that material:
+
+  Copyright (c) Regents of the University of California
+  Copyright (c) Sun Microsystems, Inc.
+  Copyright (c) Scriptics Corporation
+  Copyright (c) ActiveState Corporation
+  Copyright (c) and other parties
+
+The Tcl License grants free use, modification, and redistribution
+of the Tcl/Tk software and its documentation, requiring only that
+copyright notices are preserved.
+
+Full Tcl License text:
+  https://www.tcl-lang.org/software/tcltk/license.html
+
+
+pdf4tcl REFERENCES
+==================
+
+Several cheatsheets reference the pdf4tcl library API (pdf4tcl.csd,
+acroforms.csd, pdf4tcl-cidfont.csd, pdf4tcl-encryption.csd,
+pdf4tcl-grafik.csd, pdf4tcl-quick.csd, pdf-internals.csd, pdfa.csd,
+canvas-pdf-export.csd, rendering-stack.csd, pdf4tcllib.csd).
+
+pdf4tcl is distributed under the BSD License:
+
+  Copyright (c) 2007-2024 Peter Spjuth and contributors
+
+Cheatsheet descriptions of pdf4tcl methods and options are independent
+prose summaries; they do not reproduce pdf4tcl source code. Where exact
+signatures or constant names are quoted, these are factual API references
+not subject to copyright.
+
+pdf4tcl project: https://sourceforge.net/projects/pdf4tcl/
+
+
+QUICK REFERENCE CARDS
+=====================
+
+The two wallchart-style overviews
+
+  tcl-quick-reference.csd
+  tk-quick-reference.csd
+
+are independently authored works covering Tcl/Tk 8.6 and 9.0. Their
+section layout is inspired by Jeff Tranter's "Tcl Quick Reference Card"
+(June 1994, for Tcl 7.3), a community resource that has long circulated
+without explicit licensing. The Tranter card was used only as a
+high-level structural reference; all content (descriptions, examples,
+caveats, modern commands such as dict / lmap / try / apply / coroutine /
+ttk / Tcl-9 features) is freshly written for current versions and is
+covered by the CC BY 4.0 terms above.
+
+
+CHEATSHEET TOOLS
+================
+
+The Tcl/Tk scripts that operate on these cheatsheets (csd_to_pdf.tcl,
+csd_to_html.tcl, csd_editor.tcl, csd_migrate.tcl, and other helpers
+under `app/`) are licensed separately under the MIT License -- see
+the LICENSE file in this repository.
+
+Content (this file)   → CC BY 4.0
+Code examples         → CC0 1.0 (public domain)
+Code (LICENSE)        → MIT
