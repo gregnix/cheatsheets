@@ -99,6 +99,61 @@ ttk / Tcl-9 features) is freshly written for current versions and is
 covered by the Tcl License above.
 
 
+OS- AND HARDWARE-REFERENCE CHEATSHEETS
+======================================
+
+The following cheatsheets are independently authored references for
+operating systems and hardware, with no Tcl/Tk lineage:
+
+  iphone.csd
+  ipad.csd
+  ipad-externe-tastatur.csd
+  windows-11.csd
+  linux-xfce4.csd
+  linux-bash-historie.csd
+
+They are factual user-documentation describing publicly known features
+of the respective products and command interfaces. Like all other
+content in `csdata/csd/`, they are distributed under the Tcl License
+(see LICENSE.tcl).
+
+The underlying software documented in these sheets is itself licensed
+separately by its authors:
+
+  Bash       -- GPL (GNU Bash project)
+  XFCE / Thunar  -- GPL and LGPL (XFCE project)
+  Linux      -- GPL (kernel and userland tools)
+  iOS / iPadOS / macOS / Windows -- proprietary, by Apple Inc. / Microsoft
+
+Documenting the public command interface or user-visible behavior of
+these systems does not affect their licenses.
+
+
+TRADEMARKS
+==========
+
+Product, company, and feature names mentioned in the cheatsheets --
+including but not limited to
+
+  Apple, iPhone, iPad, iPadOS, iOS, macOS, Apple Pencil, Magic Keyboard,
+  AirDrop, FaceTime, Spotlight, Sidecar, Stage Manager, Live Text,
+  Quick Notes, Continuity, Universal Clipboard, Find My (Wo ist?);
+
+  Microsoft, Windows, Windows 11, PowerShell, Snap Layouts, Quick Access,
+  Copilot, WSL, winget;
+
+  Linux, GNU, Bash, XFCE, Thunar, XFWM4, Whisker, Plank, Wayland, X11;
+
+  Tcl, Tk, ActiveState, Scriptics
+
+-- are trademarks or registered trademarks of their respective owners.
+
+Their use in this repository is purely descriptive (factual user
+documentation) and does not imply endorsement, sponsorship, or
+affiliation. No commercial relationship to the trademark holders
+is claimed or implied.
+
+
 CHEATSHEET TOOLS
 ================
 
