@@ -5,8 +5,8 @@ sections {
         {{place}             {place $w ?-option value ...?}}
         {{forget}            {place forget $w}}
         {{info}              {place info $w}}
-        {{slaves (alt)}      {place slaves $parent  ;# Tk 8.6 und aelter}}
-        {{content (neu)}     {place content $parent  ;# ab Tk 8.6.10}}
+        {{slaves}            {place slaves $parent  -- Synonym von place content}}
+        {{content}           {place content $parent  -- Synonym von place slaves}}
     }}
     {title "Position" type table mono 1 content {
         {{-x -y}             {Pixel vom Parent-Ursprung (oben links)}}
@@ -50,7 +50,7 @@ sections {
         {place .c.badge -relx 1.0 -rely 0.0 -anchor ne -x -10 -y 10}
     }}
     {title "Typische Fehler" type hint content {
-        {pack und grid im gleichen Parent: nicht mischen -- der zweite Manager haengt sich auf.}
+        {pack und grid im gleichen Parent: nicht mischen -- der zweite Manager wirft einen Fehler.}
         {place mit pack/grid mischen: GEHT -- gerade das ist der typische Overlay-Anwendungsfall.}
         {relwidth ohne genug Platz im Parent: 0-Breite oder Clipping -- Parent-Groesse pruefen.}
     }}

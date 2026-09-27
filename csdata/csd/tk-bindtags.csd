@@ -35,7 +35,7 @@ sections {
         {{eigener Tag}       {bindtags .w [list MyTag [winfo class .w] [winfo toplevel .w] all]}  1}
         {{Gruppen}           {gemeinsamer Tag fuer mehrere Widgets}}
         {{Dialoge}           {Reihenfolge vor class/all anpassen}}
-        {{Read-only Text}    {bindtags loeschen oder Class-Bindings unterdruecken}}
+        {{Read-only Text}    {Class-Tag weglassen: bindtags .t [list .t [winfo toplevel .t] all]}}
     }}
     {title "Beispiele" type code content {
         {# Aktuelle Tags anzeigen}

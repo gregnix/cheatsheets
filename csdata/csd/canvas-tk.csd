@@ -21,7 +21,7 @@ sections {
         {{addtag}            {.c addtag tag searchSpec  -- z.B. .c addtag selected withtag current}}
         {{dtag}              {.c dtag id ?tag?}}
         {{find}              {.c find … — overlapping, withtag, closest, …}}
-        {{raise/lower}       {.c raise id ?aboveThis?}}
+        {{raise/lower}       {.c raise id ?aboveThis?; .c lower id ?belowThis?}}
     }}
     {title "Transformation & löschen" type table mono 1 content {
         {{move}              {.c move id dx dy}}

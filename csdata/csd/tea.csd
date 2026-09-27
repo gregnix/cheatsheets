@@ -85,7 +85,7 @@ sections {
     {title "BAWT-Anbindung (Windows)" type table mono 0 content {
         {{Was}               {BAWT = Build All With Tcl, Windows-Build via MinGW/MSVC}}
         {{TEA-Kompatibilitaet} {kein autoconf, BAWT generiert eigenes Build}}
-        {{Tcl_Size shim}     {ohne Tcl_Size: typedef int Tcl_Size; in 8.6-Builds}}
+        {{Tcl_Size shim}     {#ifndef TCL_SIZE_MAX -- nicht #ifndef Tcl_Size; TEA setzt Tcl_Size oft selbst}}
         {{Stub-Bibliothek}   {libtclstub.a (MinGW) vs. tclstub.lib (MSVC)}}
         {{Falle}             {kein _snprintf bei Mix MinGW-Stub + MSVC-Build}}
     }}

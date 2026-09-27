@@ -38,7 +38,7 @@ sections {
         {package require tcltest 2.2}
         {namespace import ::tcltest::*}
         {configure -testdir [file dirname [file normalize [info script]]]}
-        {configure -file *.test   ;# -file = Datei-Glob (Default); -pattern = Test-Namen-Glob}
+        {configure -file *.test   ;# -file = Datei-Glob; Testnamen: -match / -skip}
         {runAllTests}
     }}
     {title "assert helpers" type table mono 1 content {

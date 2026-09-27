@@ -40,9 +40,9 @@ sections {
         {{tail}              {file tail $path  ;# filename only}}
         {{rootname}          {file rootname file.txt  -> file}}
         {{extension}         {file extension file.txt  -> .txt}}
-        {{normalize}         {file normalize ~/myfile}}
+        {{normalize}         {file normalize $path}}
         {{nativename}        {file nativename $path}}
-        {{Tcl 9 warn}        {file normalize ~ unreliable -- use $env(HOME)}  0}
+        {{Tcl 9 Home}        {file home / file tildeexpand  -- ~ in 9 nicht mehr expandiert}  0}
     }}
     {title "file operations" type table mono 1 content {
         {{copy}              {file copy $src $dst}}

@@ -108,6 +108,6 @@ sections {
         {uplevel ohne expliziten Frame-Level -- Default ist 1, aber explizit 1 / 2 / #0 ist klarer.}
         {info body und proc-Quoting: Backslash-Hell. Nutze [list ...] und {*} statt String-Konkatenation.}
         {rename auf Built-ins ist gefaehrlich -- bricht Tk, tcltest, viele Pakete (alle erwarten Originale).}
-        {Lambda in Liste verstauen aktuell ohne Namespace -- Tcl 9 hat strengere Auswertung.}
+        {Lambda ohne drittes Element laeuft in :: -- 8.6.18 und 9.0.4 gleich.}
     }}
 }

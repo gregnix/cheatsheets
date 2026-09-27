@@ -24,7 +24,7 @@ sections {
         {{-encversion}       {4 (AES-128)  oder  5 (AES-256)}}
         {{-permissions}      {Liste von print, modify, copy, annotate, ...}}
         {{Beispiel Permissions} {-permissions {print copy}  -- nur Drucken+Copy erlaubt}}
-        {{Default-Perm}      {alles VERBOTEN ausser angegeben}}
+        {{Default-Perm}      {Default -permissions all (alle Rechte); Whitelist nur bei expliziter Liste}}
     }}
     {title "AES-256 (V=5)" type code content {
         {# Voraussetzung: SHA verfuegbar (tcl-sha empfohlen)}

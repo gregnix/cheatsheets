@@ -36,11 +36,14 @@ APIs.
 ### PDF
 
 ```bash
-# All .csd files → out/*.pdf
+# All .csd files → out/pdf/*.pdf
 tclsh app/csd_to_pdf.tcl
 
 # Single file
 tclsh app/csd_to_pdf.tcl pack.csd
+
+# Dark theme
+tclsh app/csd_to_pdf.tcl --theme dark pack.csd
 
 # Directory
 tclsh app/csd_to_pdf.tcl auto/
@@ -82,7 +85,7 @@ wish app/csd_editor.tcl csdata/csd/pack.csd   # open existing file
 | **Hint** | Yellow-grey background, Helvetica. |
 | **List** | Entries prefixed with `- `. |
 | **Page layout** | Before each section, `_sectionHeight` estimates the section height by character count. When `y + height` exceeds the column bottom (`y_max`), a column or page break is inserted. Long sections are split across columns/pages with the title repeated as `"<title> (cont.)"`. |
-| **Fonts** | If a Unicode TrueType font is available (DejaVu Sans, Liberation Sans, …), it is loaded via `pdf4tcl::loadBaseTrueTypeFont` + `pdf4tcl::createFontSpecCID` as `UniSans` / `UniSansBold` / `UniMono`. Otherwise the standard PDF fonts (Helvetica, Courier) are used. |
+| **Fonts** | `pdf4tcllib::fonts::init -cid 1` (DejaVu/Liberation on Linux, Windows, macOS). Fallback: hardcoded TTF paths, then Helvetica/Courier. Text goes through `unicode::safeText`. Tagged PDF (`-lang de-DE`), document title, outline bookmarks. |
 
 ---
 
@@ -91,14 +94,11 @@ wish app/csd_editor.tcl csdata/csd/pack.csd   # open existing file
 ```tcl
 package require cheatsheet 0.1
 
-# Render a single dict to a one-page PDF
-cheatsheet::fromDict  outfile data
+# Render a single dict to a PDF
+cheatsheet::fromDict  outfile data ?-theme light|dark? ?-lang de-DE? ?-tagged 1?
 
-# Render a list of dicts to a multi-page PDF
-cheatsheet::fromDicts outfile datalist
-
-# Render into an existing pdf4tcl object
-cheatsheet::render    pdf data
+# Render a list of dicts to a multi-page PDF (bookmarks per sheet)
+cheatsheet::fromDicts outfile datalist ?-theme ...?
 
 # Get / set style overrides (forwarded to docir::tilepdf)
 cheatsheet::getStyle

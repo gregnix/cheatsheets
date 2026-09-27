@@ -39,12 +39,11 @@ sections {
     }}
     {title "AP stream helpers" type table mono 0 content {
         {{_BuildTextAP}      {internal: text field appearance}}
-        {{_BuildCheckAP}     {internal: checkbutton on/off}}
-        {{_BuildComboAP}     {internal: combobox appearance}}
-        {{_BuildListAP}      {internal: listbox appearance}}
+        {{_BuildCheckboxAP}  {internal: checkbutton on/off}}
+        {{_BuildChoiceAP}    {internal: combobox/listbox appearance}}
         {{_BuildRadioAP}     {internal: radiobutton appearance}}
         {{_BuildButtonAP}    {internal: pushbutton appearance}}
-        {{NeedAppearances}   {NEVER set -- breaks digital signatures}}
+        {{NeedAppearances}   {intern bei -calculate/JS; bei Signaturen nicht setzen}}
         {{QuoteString}       {QuoteString $str  ;# PDF string escape}  1}
     }}
     {title "encryption + forms" type table mono 0 content {
@@ -70,7 +69,7 @@ sections {
     }}
     {title "rules" type table mono 0 content {
         {{unique name}       {each field needs a unique -id}}
-        {{no NeedApp}        {NeedAppearances must never be set}}
+        {{no NeedApp}        {ohne -calculate/JS: NeedAppearances bleibt aus (Signaturen)}}
         {{orient}            {coordinates in document units (-orient true)}}
         {{fonts}             {DA uses /Helvetica or embedded font}}
         {{PDF/A}             {forms allowed in PDF/A-1b+}}

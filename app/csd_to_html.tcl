@@ -137,6 +137,15 @@ if {$indexOnly} {
 }
 
 # Erst jetzt die docir-Module laden -- so dass --index ohne docir laeuft
+set wsRoot [file dirname [file dirname $scriptDir]]
+foreach d [list \
+        [file join $wsRoot docir lib tm] \
+        [file join $wsRoot pdf4tcllib lib]] {
+    if {[file isdirectory $d]} {
+        catch {tcl::tm::path remove $d}
+        tcl::tm::path add $d
+    }
+}
 package require docir
 package require docir::csdSource
 package require docir::tilehtml

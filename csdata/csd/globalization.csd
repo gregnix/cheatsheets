@@ -60,7 +60,7 @@ sections {
         {{string toupper / tolower} {Unicode-korrekt -- aber nicht locale-spezifisch}}
         {{string compare}    {Code-Point-Vergleich, nicht locale-collation}}
         {{Workaround Sortieren} {externe Lib (uniconv, ICU) oder eigene Reihenfolge}}
-        {{Tcl 9 ICU-Modul}   {neu -- bietet locale-aware Collation, Norm.}}
+        {{Tcl 9 ICU}         {::tcl::unsupported::icu  -- nicht tcl::unicode normalize}}
         {{Achtung}            {strcoll / strxfrm gibts in Tcl-Core nicht}}
     }}
     {title "Datum/Zeit-Lokalisierung" type code content {
@@ -85,7 +85,7 @@ sections {
         {# Oder Punycode/HTML-Entities pruefen mit regsub:}
         {set s "café"   ;# kann e+combining oder e-precomposed sein}
         {string length $s   ;# 4 oder 5 je nach Form -- Vorsicht}
-        {# Tcl 9 ICU-Modul (geplant): tcl::unicode normalize NFC $s}
+        {# Tcl 9: ::tcl::unsupported::icu  (kein tcl::unicode normalize)}
     }}
     {title "Stolperfallen" type hint content {
         {msgcat-Fallback: de_DE -> de -> Root. Wenn de_DE leer, wird de probiert. Default-Locale "" gibt KEY zurueck.}

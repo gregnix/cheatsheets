@@ -1,9 +1,9 @@
-title    "pdf4tcl 0.9.4.25 -- Cheat Sheet"
+title    "pdf4tcl 0.9.4.67 -- Cheat Sheet"
 subtitle "github.com/gregnix/pdf4tcl"
 sections {
     {title "Setup" type code content {
         {lappend auto_path /pfad/zu/pdf4tcl}
-        {package require pdf4tcl 0.9.4.25}
+        {package require pdf4tcl 0.9.4.67}
         {set pdf [pdf4tcl::new %AUTO% -paper a4 -orient true]}
         {$pdf startPage}
         {# ... zeichnen ...}
@@ -45,7 +45,7 @@ sections {
         {{currentPage}       {$pdf currentPage  ;# 1-basiert}}
         {{orient}            {-orient true: y=0 oben, nach unten}  0}
     }}
-    {title "Papierformate (0.9.4.25)" type table mono 0 content {
+    {title "Papierformate (0.9.4.67)" type table mono 0 content {
         {{A-Serie}           {a0..a10, 2a0, 4a0}}
         {{B-Serie}           {b0..b10}}
         {{C-Serie}           {c0..c10  (Umschlaege)}}
@@ -73,7 +73,7 @@ sections {
     }}
     {title "Ausgabe (write)" type table mono 1 content {
         {{-file}             {$pdf write -file output.pdf}}
-        {{-chan}             {$pdf write -chan $ch  ;# NEU 0.9.4.25}}
+        {{-chan}             {$pdf write -chan $ch}}
         {{stdout}            {$pdf write  ;# nach stdout}}
         {{get}               {set d [$pdf get]  ;# als String}}
     }}

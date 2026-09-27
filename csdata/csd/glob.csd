@@ -4,8 +4,8 @@ sections {
     {title "Syntax" type table mono 0 content {
         {{Form}              {glob ?-option ...? pattern ?pattern ...?}  1}
         {{Mehrere Pattern}   {glob *.c *.h  -- mehrere Argumente, keine Braces drumrum}  1}
-        {{Rueckgabe}         {Liste von Pfaden (normalisiert); Reihenfolge nicht garantiert}}
-        {{-nocomplain}       {leere Liste statt Fehler wenn nichts passt}}
+        {{Rueckgabe}         {Liste der passenden Pfadnamen; Reihenfolge nicht garantiert}}
+        {{-nocomplain}       {8.6: leere Liste statt Fehler; 9.0: leeres Ergebnis ist Default, Option ohne Wirkung}}
         {{-types}            {nach Dateityp filtern -- siehe Abschnitt types}  1}
     }}
     {title "Pfad und Tiefe" type table mono 0 content {
@@ -32,14 +32,14 @@ sections {
         {{f}                 {normale Dateien}}
         {{d}                 {Verzeichnisse}}
         {{l}                 {symbolische Links (wo verfuegbar)}}
-        {{hidden}            {versteckte Dateien (Windows)}}
+        {{hidden}            {versteckte Dateien (Unix und Windows)}}
         {{Kombination}       {glob -types {d f} ... -- mehrere Typen moeglich}}
     }}
     {title "glob vs file" type table mono 0 content {
         {{glob}              {Muster auf viele Namen gleichzeitig}}
         {{file exists}       {ein Pfad ja/nein}}
         {{file join}         {Pfad zusammensetzen -- vor glob oft nuetzlich}}
-        {{file normalize}    {Ergebnis von glob oft schon brauchbar; sonst normalize}}
+        {{file normalize}    {glob normalisiert nicht -- bei Bedarf file normalize}}
     }}
     {title "Beispiele" type code content {
         {glob *.tcl}
@@ -59,7 +59,7 @@ sections {
         {Leerzeichen in Pfaden: Ergebnisliste ist korrekt; beim Weiterverarbeiten list-Kontext beachten.}
     }}
     {title "Hinweise" type list content {
-        {Trennung von file normalize / file join: glob liefert oft schon konsistente Pfade.}
+        {Trennung von file normalize / file join: glob liefert die gematchten Namen, keine kanonischen Pfade.}
         {Windows vs Unix: Pfadtrenner platform-spezifisch -- file join nutzen statt manueller /.}
         {Sicherheit: niemals ungeprufte Wildcards aus Benutzereingaben direkt an glob -- Pfad einschraenken.}
     }}

@@ -5,7 +5,7 @@ sections {
         {{Form}              {text pathName ?-option value …?}  1}
         {{Scroll}            {typisch: scrollbar + yview/xview verbinden}}
         {{-wrap}             {none | char | word}}
-        {{-undo}             {Undo aktivieren (true/false)}}
+        {{-undo}             {Undo aktivieren; Default 0 (aus)}}
         {{edit undo}         {.t edit undo  -- letzten Edit zuruecknehmen}}
         {{edit redo}         {.t edit redo  -- rueckgaengig gemachten Edit wieder ausfuehren}}
         {{edit modified}     {.t edit modified ?bool?  -- "geaendert"-Flag abfragen/setzen}}

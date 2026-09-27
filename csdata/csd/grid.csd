@@ -9,7 +9,7 @@ sections {
         {{location}          {grid location $master $x $y}}
         {{propagate}         {grid propagate $parent 0|1}}
         {{size}              {grid size $master}}
-        {{content (neu)}     {grid content $master -row 0 -column 1  -- ab Tk 8.6.10; slaves ist deprecated}}
+        {{content}           {grid content $master -row 0 -column 1  -- Synonym von grid slaves}}
     }}
     {title "Zelle & Dehnung" type table mono 1 content {
         {{-row}              {Zeilenindex ab 0}  0}

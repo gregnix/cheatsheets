@@ -6,7 +6,7 @@ sections {
         {{forget}            {pack forget $w  ;# aus Layout entfernen}}
         {{propagate}         {pack propagate $parent 0|1}}
         {{info}              {pack info $w}}
-        {{content (neu)}     {pack content $parent  -- ab Tk 8.6.10; slaves ist deprecated aber funktioniert noch}}
+        {{content}           {pack content $parent  -- Synonym von pack slaves}}
     }}
     {title "Position & Ausrichtung" type table mono 0 content {
         {{-side}             {top | bottom | left | right}}
@@ -40,7 +40,7 @@ sections {
         {pack [ttk::separator .f.s] -fill x -pady 4}
     }}
     {title "Typische Stolpersteine" type hint content {
-        {pack und grid im selben Master: Tk meldet Fehler oder Layout wirkt zufällig — ein Geometrie-Manager pro Parent.}
+        {pack und grid im selben Master: Tk wirft einen Fehler -- ein Geometrie-Manager pro Parent.}
         {-expand 1 ohne -fill: Widget wächst nicht sichtbar — oft -fill both oder x/y ergänzen.}
     }}
     {title "Hinweise" type list content {

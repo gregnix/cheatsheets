@@ -11,11 +11,11 @@ sections {
         {tdbc::sqlite3::connection create db app.db}
     }}
     {title "Verbindungs-Optionen" type table mono 1 content {
-        {{-encoding}         {utf-8 (default) | utf-16le | utf-16be}}
+        {{-encoding}         {nur utf-8 (SQLite immer Unicode)}}
         {{-isolation}        {readuncommitted | serializable}}
-        {{-readonly}         {1/0  -- nur SELECT}}
+        {{-readonly}         {nur 0 -- 1 wird abgelehnt}}
         {{-timeout}          {ms  -- bei lock-Konflikt warten (busy-timeout)}}
-        {{-version}          {3 (default)}}
+        {{-keepcase}         {1: Namen wie in der DB, Default 0 = lowercase}}
     }}
     {title "Standard-Workflow" type code content {
         {# WICHTIG: Jedes execute liefert ein Resultset -- AUCH bei INSERT/UPDATE/DELETE.}

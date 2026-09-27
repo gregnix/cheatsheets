@@ -10,7 +10,7 @@ sections {
         {{%X}                {format "%X" 255       -> FF}}
         {{%08x}              {format "%08x" 255     -> 000000ff}}
         {{%o}                {format "%o" 8         -> 10}}
-        {{%b}                {format "%b" 10        -> 1010  -- Binary, ab Tcl 8.7 / 9 (NICHT 8.6!)}}
+        {{%b}                {format "%b" 10        -> 1010  -- Binary (schon Tcl 8.6)}}
     }}
     {title "format -- Gleitkomma" type table mono 1 content {
         {{%f}                {format "%f" 3.14159   -> 3.141590}}
@@ -74,8 +74,8 @@ sections {
         {{su}                {binary scan $b su x  ;# 2 bytes LITTLE-Endian unsigned (lowercase=LE!)}}
         {{iu}                {binary scan $b iu x  ;# 4 bytes LITTLE-Endian unsigned (lowercase=LE!)}}
         {{W}                 {binary scan $b W x   ;# 8 bytes BE signed}}
-        {{Wu (ab 8.7)}       {binary scan $b Wu x  ;# 8 bytes BE UNSIGNED}}
-        {{Workaround 8.6}    {nach W: set u [expr {$x & 0xFFFFFFFFFFFFFFFF}]  -- maskiert auf unsigned}}
+        {{Wu}                {binary scan $b Wu x  ;# u-Flag schon 8.6; 8 bytes BE}}
+        {{Workaround 8.6}    {nach W: set u [expr {$x & 0xFFFFFFFFFFFFFFFF}]  -- 8.6 hat kein unsigned > 2^63-1}}
         {{f}                 {binary scan $b f x   ;# float}}
         {{H*}                {binary scan $b H* hex  ;# all as hex}}
         {{@}                 {binary scan $b @4iu x  ;# skip 4 bytes}}
@@ -85,7 +85,7 @@ sections {
         {{Genauigkeit}       {%.15g fuer max. Genauigkeit}}
         {{Tausender}         {kein %,d in Tcl -- manuell formatieren}}
         {{scan Liste}        {split + scan kombo: foreach x $list ...}}
-        {{W signed}          {binary scan W gibt signed -- & 0xFF...FF fuer unsigned}}
+        {{W signed}          {binary scan W gibt signed; u geht in 8.6, Werte > 2^63-1 nicht als unsigned}}
         {{encoding}          {binary scan/format: immer bytes, kein encoding}}
         {{Tcl9}              {kein binary scan W Problem in Tcl 9 (64-bit native)}}
     }}

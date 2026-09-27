@@ -5,7 +5,7 @@ sections {
         {{Client (sync)}     {socket HOST PORT  -- blockiert bis verbunden}}
         {{Client (async)}    {socket -async HOST PORT  -- writable-event signalisiert ready}}
         {{Server}            {socket -server CALLBACK PORT  -- jeder Connect ruft CALLBACK}}
-        {{Unix-Domain}       {Tcl 9 / 8.7+: socket -domain unix /path/to/sock}}
+        {{Unix-Domain}       {nicht in 8.6.18 / 9.0.4 -- kein socket -domain unix}}
     }}
     {title "Client (synchron)" type code content {
         {set s [socket localhost 8080]}
@@ -47,11 +47,11 @@ sections {
         {{-blocking}         {0/1 -- non-blocking I/O fuer Eventloop}}
         {{-buffering}        {none | line | full -- Schreib-Puffer}}
         {{-translation}      {auto | binary | crlf | lf | cr  (oder Paar fuer in/out)}}
-        {{-encoding}         {utf-8 | iso8859-1 | binary | ...}}
+        {{-encoding}         {utf-8 | iso8859-1 | ... -- nicht binary (Tcl 9 unbekannt)}}
         {{-error}            {Async-Verbindungsstatus (leer = OK)}}
         {{-peername}         {{IP HOSTNAME PORT}}}
         {{-sockname}         {{IP HOSTNAME PORT}  -- lokale Seite}}
-        {{-keepalive}        {0/1 (8.7+)}}
+        {{-keepalive}        {0/1 -- Tcl 9.0; nicht in 8.6.18}}
     }}
     {title "Wichtige Socket-Pattern" type table mono 1 content {
         {{Read+EOF}          {if {[gets $chan line] < 0} { if {[eof $chan]} {...} }}}
@@ -92,7 +92,7 @@ sections {
         {-async erfordert IMMER fileevent writable + -error pruefen -- sonst writes ins Leere.}
         {gets im Non-Blocking-Mode kann -1 zurueckgeben OHNE EOF (warten auf mehr Bytes); eof $chan vorher pruefen.}
         {flush ist NICHT optional bei -buffering full -- vor read auf Antwort flush.}
-        {Server-Listener nicht zu close vergessen beim Shutdown -- oder Port bleibt im TIME_WAIT.}
+        {Listener beim Shutdown close -- sonst bleibt der Port in LISTEN. TIME_WAIT betrifft geschlossene Verbindungen, nicht den Listener.}
         {-translation crlf vs auto: HTTP/SMTP brauchen crlf, sonst gibts seltsame Hangs.}
     }}
 }

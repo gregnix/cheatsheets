@@ -7,8 +7,9 @@ sections {
         {{Weg C}             {canvas postscript + Ghostscript (Legacy)}}
     }}
     {title "tk print -- Tk 9.0+ Syntax" type table mono 1 content {
-        {{Canvas}            {tk print canvas .c}}
-        {{Text}              {tk print text .t}}
+        {{Aufruf}            {tk print $widget   ;# nur Canvas oder Text}}
+        {{Canvas}            {tk print .c}}
+        {{Text}              {tk print .t}}
         {{Dialog}            {oeffnet System-Druckdialog automatisch}  0}
         {{Quelle}            {library/print.tcl + Plattform-Adapter}  0}
     }}
@@ -17,8 +18,8 @@ sections {
         {{Windows}           {win/tkWinGDI.c -- GDI-API + Print-Dialog}}
         {{macOS}             {macosx/tkMacOSXPrint.c -- Cocoa NSPrintInfo}}
     }}
-    {title "tkprintcompat 0.2 -- Backport fuer Tk 8.6" type table mono 0 content {
-        {{Aufruf}            {identisch zu Tk 9: tk print canvas .c}}
+    {title "tkprintcompat 0.3 -- Backport fuer Tk 8.6" type table mono 0 content {
+        {{Aufruf}            {identisch zu Tk 9: tk print .c}}
         {{Repo}              {github.com/gregnix/tkprintcompat}}
         {{Min Tk}            {8.6 -- nutzt printer/gdi-Pakete}}
         {{Quellen}           {newtcl8790.tcl + print.tcl + print-8.6erw.tcl}}
@@ -38,12 +39,12 @@ sections {
         {.c create text 200 150 -text "Hallo" -font {Helvetica 24}}
         {.c create rectangle 50 50 350 250 -outline blue -width 2}
         {pack .c}
-        {tk print canvas .c   ;# oeffnet System-Druckdialog}
+        {tk print .c   ;# oeffnet System-Druckdialog}
     }}
     {title "tkprintcompat Beispiel (Tk 8.6)" type code content {
         {package require Tk 8.6-}
-        {package require tkprintcompat 0.2}
-        {tk print canvas .c   ;# gleiche API wie Tk 9}
+        {package require tkprintcompat 0.3}
+        {tk print .c   ;# gleiche API wie Tk 9}
     }}
     {title "printlib Beispiel" type code content {
         {package require printlib 0.1}
@@ -58,7 +59,7 @@ sections {
         {# Optional via twapi (twapi_printer):}
         {package require twapi_printer}
         {twapi::enumerate_printers}
-        {twapi::get_default_printer}
+        {# Default: Dict-Eintrag -default 1, nicht get_default_printer}
     }}
     {title "Legacy: canvas postscript + ps2pdf" type code content {
         {.c postscript -file out.ps -pagewidth 210m -pageheight 297m}
@@ -66,8 +67,8 @@ sections {
         {# Auf Win: gswin64c.exe -dNOPAUSE -dBATCH -sDEVICE=pdfwrite ...}
     }}
     {title "Wahl-Hilfe" type table mono 0 content {
-        {{Tk 9.0+}           {Weg A: tk print canvas/text}}
-        {{Tk 8.6 + Backport} {Weg A: tkprintcompat 0.2}}
+        {{Tk 9.0+}           {Weg A: tk print $widget}}
+        {{Tk 8.6 + Backport} {Weg A: tkprintcompat 0.3}}
         {{PDF noetig}        {Weg B: pdf4tcl, dann printlib}}
         {{Etiketten/QL/PT}   {Weg B mit -paper WxHmm}}
         {{Vector Win-Print}  {printlib mit Backend pdftocairo (Cairo)}}

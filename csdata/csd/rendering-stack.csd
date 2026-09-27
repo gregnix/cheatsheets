@@ -35,7 +35,7 @@ sections {
         {{Speichern}         {$pdf write -file out.pdf; $pdf destroy}}
     }}
     {title "pdf4tcllib (Helper-Layer)" type table mono 1 content {
-        {{Setup}             {package require pdf4tcllib 0.2}}
+        {{Setup}             {package require pdf4tcllib 0.6}}
         {{Fonts (DejaVu)}    {pdf4tcllib::fonts::init}}
         {{Unicode-sicherer Text} {pdf4tcllib::unicode::safeText $pdf "..." -x .. -y ..}}
         {{Textbreite}        {pdf4tcllib::text::width $s $size $font}}

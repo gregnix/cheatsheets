@@ -7,7 +7,7 @@ sections {
         {{safe}              {interp create -safe ip}  1}
         {{exists}            {interp exists $ip}  1}
         {{loeschen}          {interp delete $ip}  1}
-        {{kinder}            {interp slaves  ;# Tcl 8.7+: children}  1}
+        {{kinder}            {interp children  ;# 8.6: Synonym interp slaves}  1}
         {{eval}              {interp eval $ip script}  1}
         {{Kurzform}          {$ip eval script}  1}
     }}
@@ -71,6 +71,6 @@ sections {
         {file/exec/socket sind in -safe geblockt -- Aliase noetig wenn IO erlaubt sein soll.}
         {interp delete bricht laufende Operationen sofort ab -- catch um eval-Aufrufe legen.}
         {recursionlimit hochsetzen ohne C-Stack-Pruefung kann den Prozess crashen.}
-        {Tcl 8.7+ benennt slaves -> children und master -> parent (Begriffe).}
+        {children/parent sind die modernen Namen; in Tcl 8.6 schon Synonyme (slaves/master). Tcl-9-Doku verwendet children.}
     }}
 }

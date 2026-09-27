@@ -2,11 +2,11 @@ title    "Tcl TDBC -- Cheat Sheet"
 subtitle "Tcl Database Connectivity: Connection, Statement, Resultset"
 sections {
     {title "Treiber" type table mono 1 content {
-        {{tdbc::sqlite3}     {SQLite -- bei Tcl-Core (immer vorhanden)}}
+        {{tdbc::sqlite3}     {SQLite -- Paket tdbc::sqlite3 (nicht immer im Tcl-Core)}}
         {{tdbc::postgres}    {PostgreSQL -- libpq}}
         {{tdbc::mysql}       {MySQL/MariaDB -- separat}}
         {{tdbc::odbc}        {ODBC -- Windows / Cross-DB}}
-        {{Hinweis Oracle}    {oratcl direkt verwenden -- NICHT tdbc::oratcl}}
+        {{Hinweis Oracle}    {oratcl direkt -- es gibt kein tdbc::oratcl}}
     }}
     {title "Verbindung -- SQLite" type code content {
         {package require tdbc::sqlite3}
@@ -85,6 +85,6 @@ sections {
         {Resultsets MUESSEN explizit geschlossen werden -- sonst Memory-Leak und blockierte Connections.}
         {Datentypen via paramtype: tdbc kennt int / double / varchar / blob / timestamp -- DB-Treiber konvertiert.}
         {SQLite :memory: ist pro Connection privat -- mehrere Connections sehen sich nicht.}
-        {tdbc::oratcl gibt es zwar, aber Project-Regel: oratcl direkt nehmen.}
+        {Oracle: oratcl direkt -- Paket tdbc::oratcl existiert nicht.}
     }}
 }

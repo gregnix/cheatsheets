@@ -8,11 +8,12 @@ sections {
         {{Grund}             {Bindestrich-Suffix erlaubt offene Versionsbereiche}  0}
     }}
     {title "Tcl_Size statt int (TIP 538)" type table mono 1 content {
-        {{Was}               {neuer Typ Tcl_Size = ptrdiff_t (groesser als int)}}
+        {{Was}               {Tcl_Size = ptrdiff_t; Breite plattformabhaengig}}
         {{Wo}                {Laengen, Indizes, objc, listLength etc.}}
-        {{Tcl 8}             {muss als int oder size_t shimmt werden}}
+        {{64-Bit}            {kein 32-Bit-Limit mehr fuer String-/Listenlaengen}}
+        {{Tcl 8}             {int; Shim oder aktuelles TEA/tclconfig}}
         {{Tcl 9}             {nativer Typ in tcl.h}}
-        {{Migration}         {Stub-Header oder #ifndef Tcl_Size shim}}
+        {{Migration}         {#ifndef TCL_SIZE_MAX -- voller Block inkl. GetSizeInt/MODIFIER}}
     }}
     {title "Encoding-Profile (TIP 656)" type table mono 0 content {
         {{strict}             {Default in Tcl 9 -- Fehler bei ungueltigen Bytes}}
@@ -21,15 +22,17 @@ sections {
         {{Aufruf}              {fconfigure $f -profile tcl8}}
         {{global}              {encoding system; encoding convertfrom -profile ...}}
     }}
-    {title "Neue Tcl-9-Befehle" type table mono 1 content {
-        {{foreachLine}       {foreachLine line $path { ... }   ;# camelCase + Dateiname als Arg}  1}
-        {{readFile}          {set s [readFile $path]}  1}
-        {{writeFile}         {writeFile $path $data}  1}
-        {{ICU-Modul}         {Unicode-Norm, Collation, Locale-aware}  0}
+    {title "Neue Tcl-9-Befehle (9.0.4)" type table mono 1 content {
+        {{file home}         {file home ?user?}  1}
+        {{file tildeexpand}  {file tildeexpand $path}  1}
+        {{lpop / lseq}       {lpop listVar ?index?; lseq 1 10}  1}
+        {{lremove}           {lremove listVar ?index …?}  1}
+        {{dict getdef}       {dict getdef $d key default}  1}
+        {{readFile / writeFile} {Bibliothek (autoload): readFile/writeFile/foreachLine}  1}
         {{tcl::tm::path}     {add/remove/list -- nicht mehr versteckt}  0}
     }}
     {title "Removed / Renamed APIs" type table mono 0 content {
-        {{Tcl_Free}          {ersetzt: Tcl_Alloc/Tcl_Free Pflicht}}
+        {{Tcl_Free}          {nicht entfernt -- Speicher weiter Tcl_Alloc/Tcl_Free, nicht malloc}}
         {{Tcl_NewStringObj}  {Tcl_Size statt int beim length-Param}}
         {{interp recursionlimit} {bleibt -- aber tailcall bevorzugt}}
         {{Trf-Plugins}        {muessen TIP 656-Profile-aware sein}}
@@ -50,21 +53,22 @@ sections {
         {# "replace" muss explizit angefordert werden -- weder in 8 noch 9 Default}
     }}
     {title "Beispiel: C-API Tcl_Size shim" type code content {
-        {/* Header-Kompatibilitaet fuer C-Erweiterungen */}
+        {/* Offizieller 8.6/9-Block (core.tcl-lang.org Migrating C extensions) */}
         {#include <tcl.h>}
-        {#ifndef Tcl_Size}
-        {  typedef int Tcl_Size;}
+        {#ifndef TCL_SIZE_MAX}
+        {# define Tcl_GetSizeIntFromObj Tcl_GetIntFromObj}
+        {# define TCL_SIZE_MAX INT_MAX}
+        {# ifndef Tcl_Size}
+        {    typedef int Tcl_Size;}
+        {# endif}
+        {# define TCL_SIZE_MODIFIER ""}
         {#endif}
-        {/* Funktion mit Tcl_Size-Parameter */}
+        {/* Aktuelles TEA/tclconfig setzt Tcl_Size -- eigener typedef oft unnoetig */}
         {int MyCmd(ClientData cd, Tcl_Interp *ip, Tcl_Size objc, Tcl_Obj *const objv[]) { ... }}
     }}
     {title "Stub-Versionsstring (Build-Zeit)" type code content {
-        {/* tcl-Erweiterung muss richtigen Versionsstring waehlen */}
-        {#ifdef TCLSHA_8}
-        {    Tcl_InitStubs(interp, "8.4", 0);}
-        {#else}
-        {    Tcl_InitStubs(interp, "9.0", 0);}
-        {#endif}
+        {/* 8.6 und 9: "8.6-" oder "8.6-10" (10 exklusiv). Nicht "8.6" ohne Bindestrich. */}
+        {if (Tcl_InitStubs(interp, "8.6-", 0) == NULL) return TCL_ERROR;}
     }}
     {title "Stolperfallen" type hint content {
         {Versionspruefung: $tcl_version ist string -- numerischen Vergleich mit expr {$tcl_version >= 9.0}.}

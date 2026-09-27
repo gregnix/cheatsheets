@@ -39,7 +39,7 @@ sections {
         {{tcl_library}       {Pfad zur tcl-Init-Library}}
         {{tcl_pkgPath}       {systemweite Paket-Pfade}}
         {{tcl_interactive}   {1 wenn Tcl interaktiv (Shell)}}
-        {{tcl_precision}     {Float-Praezision -- in Tcl 9 read-only/deprecated}}
+        {{tcl_precision}     {Float-Praezision -- in 9.0.4 weiter setzbar}}
         {{tcl_prompt1/2}     {Prompt-String und Continuation-Prompt}}
     }}
     {title "Operatoren (abnehmend)" type table mono 1 content {
@@ -68,7 +68,7 @@ sections {
         {{Tcl 9}             {arbitrary precision integers -- KEIN Overflow}}
     }}
     {title "String-Befehle" type table mono 1 content {
-        {{string length}     {Codepoints (NICHT Bytes!)}}
+        {{string length}     {Zeichen: Tcl 9 = Codepoints; 8.6 = Tcl_UniChar 16 Bit (Non-BMP = 2)}}
         {{string index}      {string index $s 0 / end / end-2}}
         {{string range}      {string range $s 0 4}}
         {{string compare}    {-nocase -length N -> -1 / 0 / 1}}
@@ -190,7 +190,7 @@ sections {
         {{**}                {NICHT rekursiv (Mythos!) -- nur 2x *}}
         {{[abc] [a-z]}       {Zeichen-Klassen}}
         {{ {a,b,c} }         {Alternativen}}
-        {{~  ~user}          {Home (in Tcl 9 deprecated -> file home)}}
+        {{~  ~user}          {Home in 8.6; in Tcl 9 ENTFERNT -> file home / file tildeexpand}}
         {{-directory D}      {nur in D suchen; Pfade ohne Praefix}}
         {{-types}            {d=dir f=file x=exec r=read w=write ...}}
         {{-nocomplain}       {leere Liste statt Fehler}}
@@ -247,9 +247,9 @@ sections {
     {title "Tcl 9 -- Was anders ist" type table mono 0 content {
         {{Encoding}          {UTF-8 intern; -profile strict/replace/tcl8}}
         {{Big Integers}      {arbitrary precision automatisch (kein Overflow)}}
-        {{Strings}           {echte Codepoints; korrektes string length fuer SMP}}
-        {{~}                 {deprecated -> file home / file tildeexpand}}
-        {{tcl_precision}     {read-only -- kann nicht mehr gesetzt werden}}
+        {{Strings}           {echte Codepoints; string length zaehlt SMP in 9 als 1, in 8.6 als 2}}
+        {{~}                 {automatische Tilde-Expansion ENTFERNT -> file home / file tildeexpand}}
+        {{tcl_precision}     {in 9.0.4 weiter setzbar (nicht read-only)}}
         {{tcl_platform}      {neu: pointerSize, byteOrder klarer}}
         {{Channels}          {chan-Kommandos bevorzugt; close ?dir? = Half-close}}
         {{Migration}         {Cheatsheet: tcl-migration-86-90.csd}}
@@ -270,11 +270,11 @@ sections {
     {title "Stolperfallen" type hint content {
         {Kommentar # NUR an Command-Position -- "set x 1  # nope" ist KEIN Kommentar, sondern Syntax-Error.}
         {Braces {...} = KEINE Substitution. "$..." = MIT Substitution. Liste-Literale IMMER in {...}.}
-        {string length $s -- ist Codepoint-Anzahl, nicht Byte-Anzahl. Fuer Bytes: string length [encoding convertto utf-8 $s].}
+        {string length $s -- Tcl 9 Codepoints, 8.6 Tcl_UniChar 16 Bit (Non-BMP = 2). Bytes: string length [encoding convertto utf-8 $s].}
         {expr {$x == "yes"} -- nutzt nicht den eq-Operator; bei String-Vergleichen IMMER eq/ne.}
         {if {$x} {body} -- expr im if quoted in {}; sonst wird $x DOPPELT substituiert (Sicherheit + Performance!).}
         {lsearch ohne -exact ist -glob -- "*" und "?" sind Wildcards!}
         {dict with var ... -- schreibt am Ende ALLE lokalen Vars zurueck ins dict. Auch versehentliche!}
-        {Tcl 9: Strings haben echte Codepoints. Vorher SMP-Zeichen waren 2 Tcl-Chars (UTF-16 Surrogate).}
+        {Tcl 9: Tcl_UniChar 32 Bit. Vorher SMP-Zeichen zwei 16-Bit-Einheiten (Surrogate).}
     }}
 }

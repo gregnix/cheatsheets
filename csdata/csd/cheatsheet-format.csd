@@ -15,10 +15,9 @@ sections {
     }}
     {title "Sektion-Typen" type table mono 0 content {
         {{type table}        {Zwei-Spalten-Tabelle (Begriff + Beschreibung)}}
-        {{type code}         {Code-Block (Mono-Font, kein Wrap)}}
+        {{type code}         {Code-Block (Mono-Font; lange Zeilen umbrechen)}}
         {{type list}         {Bullet-Punkte (kompakt)}}
         {{type hint}         {Stolperfallen / Warnungen (gelblich umrandet)}}
-        {{type text}         {Fliesstext-Absatz}}
     }}
     {title "Tabelle -- Format" type code content {
         "{title \"Optionen\" type table mono 0 content {"

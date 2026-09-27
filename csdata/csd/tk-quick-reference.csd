@@ -81,7 +81,7 @@ sections {
         {# -before WIDGET / -after WIDGET}
         {pack forget .a   ;# entfernt aus pack, Widget bleibt erhalten}
         {pack info .a    ;# aktuelle pack-Optionen}
-        {pack slaves .  ;# alle Kinder (Tk 8); 'content' ab 8.7+/9}
+        {pack content .  ;# Kinder (Synonym: pack slaves)}
     }}
     {title "Geometry: grid" type code content {
         {grid .a -row 0 -column 0 -sticky nsew -padx 5 -pady 5}
@@ -239,8 +239,8 @@ sections {
         {$t delete 2.0 3.0   ;# Zeile 2 weg}
         {$t see end   ;# scrollt zu Position}
         {$t search -nocase "muster" 1.0 end   ;# liefert Index oder ""}
-        {$t mark set INSERT 2.5   ;# Cursor verschieben}
-        {$t edit undo / redo / modified   ;# Undo seit Tk 8.4 default an}
+        {$t mark set insert 2.5   ;# Cursor (Marke insert, nicht INSERT)}
+        {$t configure -undo 1; $t edit undo  ;# Undo Default ist AUS}
     }}
     {title "Menus" type code content {
         {set m [menu .menubar -tearoff 0]}
@@ -278,7 +278,7 @@ sections {
         {{vwait}             {vwait varname -- auf Variable warten}}
         {{tkwait}            {tkwait variable v / window W / visibility W}}
     }}
-    {title "Modern Tk (8.7 / 9.0)" type table mono 1 content {
+    {title "Tk 8.6 / 9" type table mono 1 content {
         {{tk fontchooser}    {show / hide / configure -- nativer Font-Dialog}}
         {{tk busy}           {tk busy hold .   ;# blockt Input + Wait-Cursor}}
         {{tk windowing-}     {tk windowingsystem -> x11 | win32 | aqua}}
@@ -286,7 +286,7 @@ sections {
         {{Tk 9 SVG}          {photo .. -file logo.svg (tkImgSVGnano nativ)}}
         {{Dark Mode}         {Tk 9 erkennt System-Theme (macOS, Win11)}}
         {{Bidi}              {Tk 9 --enable-bidi: SheenBidi + HarfBuzz}}
-        {{tk::PrintDialog}   {neuer Druck-Dialog (Tk 9)}}
+        {{tk print}          {tk print $widget -- Canvas/Text (Tk 9; 8.6: tkprintcompat)}}
         {{tk inactive}       {ms seit letztem Input}}
         {{tk caret}          {tk caret W -x -y -height (IME/Caret-Pos)}}
     }}
@@ -307,12 +307,12 @@ sections {
         {# X11-Selection (primary, anderes als Clipboard!):}
         {selection get   ;# aktuelle primary Selektion}
         {selection clear -displayof .}
-        {selection handle .e {proc {offset maxBytes} { ... }}   ;# eigene Selektion}
+        {selection handle .e myHandler   ;# Prefix: myHandler offset maxBytes}
     }}
     {title "Stolperfallen" type hint content {
-        {pack und grid NICHT auf demselben Parent fuer dessen Kinder mischen -- Tk blockiert mit Endlos-Schleife.}
+        {pack und grid NICHT auf demselben Parent fuer dessen Kinder mischen -- Tk wirft einen Fehler.}
         {place IST mit pack ODER grid mischbar -- ueblich fuer Overlays (z.B. Spinner ueber Form).}
-        {ttk-Widgets ignorieren -bg/-fg/-font -- nur via ttk::style. Fehler kommt oft als "unknown option".}
+        {ttk: -bg/-fg oft unbekannt; -font geht bei manchen ttk (label), sonst ttk::style.}
         {bind im SCRIPT: %-Codes werden VOR list-Quote ersetzt; sichere Form: bind W <Key> [list handler %A %K].}
         {after N ohne script BLOCKIERT -- Eventloop steht. Fuer Sleep mit Events: 'vwait dummy' nach after N {set dummy 1}.}
         {update kann re-entrant aufrufen (Klick im Callback waehrend update) -- 'update idletasks' ist sicherer.}

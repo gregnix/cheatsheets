@@ -55,7 +55,7 @@ sections {
         {{cp850}             {DOS-Konsole}}
         {{utf-16le}          {Windows-Wide-API}}
         {{ascii}             {nur 0..127, sicherste Untermenge}}
-        {{binary}            {Pseudo: keine Konvertierung}}
+        {{Kein binary}       {Tcl 9: encoding binary unbekannt -- Bytes via -translation binary}}
     }}
     {title "Beispiel: Datei mit Profil-Replace lesen" type code content {
         {set f [open kaputt.txt r]}
@@ -64,15 +64,15 @@ sections {
         {# Bad Bytes erscheinen als U+FFFD, kein Crash}
     }}
     {title "Tcl interne Repraesentation" type table mono 0 content {
-        {{Tcl 8.6}           {intern UTF-8 (modifiziert; Surrogate-Paare fuer non-BMP)}}
-        {{Tcl 9}             {intern UTF-8 (aufgeraeumt; volles 32-bit Unicode)}}
-        {{Wichtig}           {Tcl 9 hat KEINE UTF-16-interne Darstellung}}
-        {{Sichtbar}          {fuer Skripte transparent -- interne Repr nicht beobachtbar}}
+        {{Tcl 8.6}           {Tcl_UniChar 16 Bit; Non-BMP als Surrogatpaar}}
+        {{Tcl 9}             {Tcl_UniChar 32 Bit; volles Codepoint-Modell}}
+        {{string length}     {8.6 zaehlt UniChar-Einheiten (Non-BMP = 2); 9 zaehlt Codepoints}}
+        {{Obj-Rep}           {Tcl_Obj kann mehrere interne Reps haben -- nicht nur ein Encoding}}
     }}
     {title "Stolperfallen" type hint content {
         {Tcl 9 strict-Profil bricht Code der frueher mit Mojibake gelebt hat -- mit -profile tcl8 schrittweise migrieren.}
         {-translation binary IMPLIZIERT iso8859-1 als Encoding -- nicht zusaetzlich -encoding setzen.}
-        {Tcl 9 nutzt intern UTF-8, NICHT UTF-16 (anders als manchmal behauptet).}
+        {string length zaehlt Tcl_UniChar: 8.6 = 16 Bit (Surrogate), 9 = 32-Bit-Codepoints.}
         {fconfigure NACH puts wirkt nicht rueckwirkend auf bereits gepuffertes -- erst konfigurieren, dann schreiben.}
         {encoding system aendert das System-Encoding GLOBAL -- nur in Init-Phase setzen.}
     }}

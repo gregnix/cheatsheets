@@ -42,7 +42,7 @@ sections {
         {{copy}              {$img copy SRC ?-from x1 y1 x2 y2? ?-to x y? ?-zoom Z?}}
         {{blank}             {$img blank  -- alles transparent setzen}}
         {{put}               {$img put COLOR -to x y  -- Pixel setzen}}
-        {{get}               {$img get x y  -- {r g b} (8.6) bzw. mit alpha (Tk 9)}}
+        {{get}               {$img get x y  -- {r g b}; Alpha in Tk 9: -withalpha}}
         {{write}             {$img write FILE ?-format png?}}
         {{data}              {$img data ?-format png?  -- base64-String}}
     }}

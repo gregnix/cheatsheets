@@ -15,10 +15,11 @@ sections {
     }}
     {title "info frame" type table mono 0 content {
         {{Form}              {info frame ?number?}  1}
-        {{ohne Arg / 0}      {Anzahl der aktiven Frames -- NICHT Dict}}
+        {{ohne Arg}          {Anzahl der aktiven Frames -- NICHT Dict}}
+        {{0}                 {aktueller Frame als Dict (anders als info level: 0 = Befehlstext)}}
         {{positiv N}         {ABSOLUT: N=1 ist top-most (global), N waechst Richtung aktuellem}}
-        {{negativ -N}        {RELATIV: -1 = AKTUELLER Frame (NICHT Caller!), -2 = darueber}}
-        {{Unterschied}       {info LEVEL -1 = Aufrufer; info FRAME -1 = AKTUELLER. ACHTUNG!}}
+        {{negativ -N}        {RELATIV: -1 = Aufrufer, 0 = aktuell (wie info level)}}
+        {{Unterschied}       {info level 0 / info frame 0 = aktuell; -1 = Aufrufer. ACHTUNG: ohne Arg ist frame nur die Anzahl}}
     }}
     {title "info frame — typische Schlüssel" type table mono 0 content {
         {{type}              {proc, eval, source, precompiled, …}}
@@ -42,8 +43,9 @@ sections {
     }}
     {title "Beispiele info frame" type code content {
         {puts [info frame]            ;# Anzahl Frames (KEIN Dict-Aufruf darauf!)}
-        {dict get [info frame -1] line ;# Zeile im AKTUELLEN Frame}
-        {dict get [info frame -1] proc ;# Proc-Name aktuell}
+        {dict get [info frame 0] line  ;# Zeile im AKTUELLEN Frame}
+        {dict get [info frame 0] proc  ;# Proc-Name aktuell}
+        {dict get [info frame -1] proc ;# Aufrufer}
         {dict get [info frame 1] type  ;# Top-Level Frame (global)}
         {for {set i 1} {$i <= [info frame]} {incr i} { catch {puts [info frame $i]} }}
     }}

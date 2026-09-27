@@ -20,7 +20,7 @@ sections {
         {{Tcl 9-Pflicht}     {Tk 8.6 ist UNGUELTIG -- Tk 8.6- nutzen}}
     }}
     {title "pkgIndex.tcl" type code content {
-        {# pkgIndex.tcl -- automatisch via tclsh -e "pkg_mkIndex DIR *.tcl"}
+        {# pkgIndex.tcl -- z.B. echo {pkg_mkIndex DIR *.tcl} | tclsh}
         {package ifneeded mylib 1.0 [list source [file join $dir mylib.tcl]]}
         {package ifneeded mylib::sub 1.0 [list source [file join $dir sub.tcl]]}
     }}

@@ -59,10 +59,10 @@ sections {
     {title "Read/Write-Semantik" type table mono 0 content {
         {{read return}       {Bytes (max count) ODER leer (= EOF); FEHLER via throw/error}}
         {{write return}      {Anzahl tatsaechlich geschriebener Bytes (= input length normalerweise)}}
-        {{Async-Read}        {throw EAGAIN (POSIX-Code) -> "noch keine Daten", Eventloop fragt spaeter}}
+        {{Async-Read}        {error EAGAIN  (Message genau EAGAIN) -> Eventloop fragt spaeter}}
         {{Empty Write}       {OK -- darf einfach 0 zurueckgeben}}
         {{Encoding}          {Reflected-Channel arbeitet auf BYTES -- Encoding-Layer ist davor}}
-        {{Fehler-Idiom}      {throw {POSIX EAGAIN} "would block"   oder   error "I/O error"}}
+        {{Fehler-Idiom}      {error EAGAIN   oder   return -code error EAGAIN}}
     }}
     {title "Events ausloesen" type code content {
         {# Im Handler: chan postevent meldet "Daten da" / "kann schreiben"}
@@ -88,7 +88,7 @@ sections {
     {title "Stolperfallen" type hint content {
         {initialize MUSS Liste mit ALLEN unterstuetzten Subcmds zurueckgeben -- sonst spaetere Fehler.}
         {watch ohne chan postevent: fileevent registriert, aber feuert NIE -- Eventloop blockt scheinbar.}
-        {read im Async-Mode: throw {POSIX EAGAIN} signalisiert "nichts da, spaeter fragen" -- NICHT als leeren String + Marker.}
+        {read im Async-Mode: error EAGAIN (genau diese Meldung) signalisiert "nichts da, spaeter fragen" -- NICHT als leeren String + Marker.}
         {finalize wird NICHT garantiert bei Crash gerufen -- Cleanup im Test-Teardown nochmal explizit.}
         {transchan (chan push) ist EIGENES Konzept -- transformiert Bytes (z.B. Compress, Crypto), nicht zu verwechseln.}
     }}

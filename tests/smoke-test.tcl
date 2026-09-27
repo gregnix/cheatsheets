@@ -107,6 +107,36 @@ if {![file exists $htmlTool]} {
     }
 }
 
+# ---- 3. Wachen Editor / PDF-CLI ----
+puts ""
+puts "== Wachen =="
+incr totalChecked
+set edSrc [read [open [file join $repoDir app csd_editor.tcl] r]]
+if {![regexp {package require Tk 8\.6-} $edSrc]} {
+    incr totalFailed
+    lappend failedFiles "editor: package require Tk 8.6- fehlt"
+    puts "  FAIL: Tk 8.6-"
+} else {
+    puts "  OK: Tk 8.6-"
+}
+incr totalChecked
+if {![regexp -- {--outdir \$pdfDir} $edSrc]} {
+    incr totalFailed
+    lappend failedFiles "editor: PDF-Export ohne --outdir"
+    puts "  FAIL: PDF --outdir"
+} else {
+    puts "  OK: PDF --outdir"
+}
+incr totalChecked
+set pdfSrc [read [open [file join $repoDir app csd_to_pdf.tcl] r]]
+if {![regexp -- {--theme} $pdfSrc]} {
+    incr totalFailed
+    lappend failedFiles "csd_to_pdf: --theme fehlt"
+    puts "  FAIL: --theme"
+} else {
+    puts "  OK: --theme"
+}
+
 # ---- Resultat ----
 puts ""
 puts "== Resultat =="

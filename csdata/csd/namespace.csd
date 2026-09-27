@@ -71,6 +71,6 @@ sections {
         {variable in proc ohne vorherige Deklaration im NS-Body ERZEUGT die NS-Variable -- explizite Deklaration im NS-Body ist Best Practice fuer Klarheit.}
         {global x in proc bezieht :: -- in Namespace-Kontext NICHT den eigenen NS. Stattdessen variable.}
         {namespace import ist statisch -- spaetere export-Aenderungen wirken nicht zurueck.}
-        {Ensemble-Subbefehle muessen exportiert sein, sonst sind sie in der Map nicht sichtbar.}
+        {Default-Ensemble ohne -map: Subbefehle muessen exportiert sein. Mit -map reicht der Map-Eintrag.}
     }}
 }

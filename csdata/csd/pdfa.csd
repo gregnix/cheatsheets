@@ -26,7 +26,7 @@ sections {
         {{Transparenz}       {setAlpha < 1.0 verboten}}
         {{Encryption}        {Encryption + PDF/A schliessen sich aus}}
         {{JavaScript}        {kein JS erlaubt}}
-        {{EmbeddedFiles}     {keine eingebetteten Dateien (nur PDF/A-3b)}}
+        {{EmbeddedFiles}     {keine eingebetteten Dateien (PDF/A-2b/3b erlaubt)}}
         {{ExtGState}         {/ca /CA = 1.0 in ExtGState erlaubt}}
     }}
     {title "PDF/A-2b Zusatz" type table mono 0 content {
@@ -35,11 +35,12 @@ sections {
         {{OCG/AS}            {/AS-Array im /D-Dict (SS6.2.10)}}
         {{JPEG2000}          {JPXDecode Filter erlaubt}}
         {{XRef Stream}       {Pflicht (nicht optional)}}
+        {{EmbeddedFiles}     {addEmbeddedFile erlaubt (ohne AF-Semantik von 3b)}}
     }}
     {title "PDF/A-3b Zusatz" type table mono 0 content {
         {{EmbeddedFiles}     {addEmbeddedFile erlaubt}}
         {{AF-Array}          {/AF-Array fuer eingebettete Dateien}}
-        {{ZUGFeRD}           {addEmbeddedFile factur-x.xml -mimetype application/xml -afrelationship Data}  1}
+        {{ZUGFeRD}           {addEmbeddedFile factur-x.xml -mimetype application/xml -afrelationship Alternative}  1}
         {{AFRelationship}    {Alternative|Data|Source|Supplement}}
     }}
     {title "Validierung" type table mono 1 content {
@@ -51,13 +52,13 @@ sections {
     }}
     {title "Checkliste" type list content {
         {-pdfa 1b|2b|3b beim pdf4tcl::new}
-        {Nur eingebettete Fonts (CIDFont oder Standard-14)}
+        {Nur eingebettete Fonts (CID/TTF -- Standard-14 ist KEIN PDF/A)}
         {Kein setAlpha < 1.0 bei PDF/A-1b}
         {sRGB ICC-Profil vorhanden (auto oder -pdfa-icc)}
         {ToUnicode CMap fuer alle Fonts}
         {Keine Encryption}
         {Kein JavaScript}
-        {EmbeddedFiles nur bei PDF/A-3b}
+        {EmbeddedFiles bei PDF/A-2b/3b; ZUGFeRD braucht 3b + AFRelationship Alternative}
         {veraPDF Validierung durchfuehren}
     }}
 }

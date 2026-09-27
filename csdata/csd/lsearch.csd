@@ -16,7 +16,7 @@ sections {
         {{-bisect}           {nur mit -sorted: Einfügeposition statt Fund (Tcl 8.6+)}}
     }}
     {title "Vergleich bei -exact / -glob" type table mono 0 content {
-        {{-ascii}            {Byteweise (Default wenn nichts gesetzt)}}
+        {{-ascii}            {Tcl-String/Codepoints (Default); Name "ascii" ist historisch}}
         {{-dictionary}       {Wörterbuch, Ziffernblöcke, oft „natürlicher“}}
         {{-nocase}           {Groß/Klein ignorieren (-exact, -glob, -sorted)}}
         {{-integer}          {pattern und Elemente als Ganzzahl (mit -exact)}}
@@ -24,7 +24,7 @@ sections {
     }}
     {title "Liste strukturiert" type table mono 1 content {
         {{-index}            {Wert aus Unterliste: Index oder Pfad z. B. end oder \"1 0\"}}
-        {{-stride}           {Tcl 8.7+: Blöcke wie bei lsort -stride; mit -index Schlüssel im Block}}
+        {{-stride}           {Tcl 9.0: Bloecke wie lsort -stride; unter 8.6.18 unbekannt}}
         {{-start}            {Suche ab Index (inkl.)}}
     }}
     {title "-inline Kombinationen" type table mono 0 content {
@@ -44,7 +44,7 @@ sections {
     {title "Hinweise" type list content {
         {Mit -sorted muss die Liste mit derselben Logik sortiert sein wie lsort (-integer, -dictionary, -real, -ascii, -nocase …).}
         {-bisect liefert die Position zum Einfügen unter Erhalt der Sortierung; Semantik siehe manpage lsearch.}
-        {lsearch -stride: Tcl 8.7+ (TIP 351); unter 8.6 nicht verfügbar — gleiche Idee wie lsort -stride.}
+        {lsearch -stride: Tcl 9.0 (nicht 8.6.18); gleiche Idee wie lsort -stride (das gibt es schon in 8.6).}
         {-regexp: Klammern im Muster können Unterlisten in -inline -all erzeugen — siehe Tcl-Doku.}
     }}
 }

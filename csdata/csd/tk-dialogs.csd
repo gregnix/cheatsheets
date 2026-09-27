@@ -7,7 +7,7 @@ sections {
         {{tk_getSaveFile}    {Datei zum Schreiben (mit Ueberschreib-Warnung)}}
         {{tk_chooseDirectory} {Verzeichnis waehlen}}
         {{tk_chooseColor}    {Farbe waehlen (RGB)}}
-        {{tk_dialog}         {Generischer Dialog (Tk 9: ttk-style verfuegbar)}}
+        {{tk_dialog}         {Generischer Dialog (Tk 9: weiter klassisch, kein ttk)}}
     }}
     {title "tk_messageBox" type table mono 1 content {
         {{Aufruf}            {tk_messageBox -title T -message M -icon I -type T}}

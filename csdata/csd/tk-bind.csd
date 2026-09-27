@@ -2,8 +2,8 @@ title    "Tk bind -- Cheat Sheet"
 subtitle "Events an Widgets -- Pattern, Modifier, Substitutions"
 sections {
     {title "Syntax" type table mono 0 content {
-        {{Form}              {bind window ?pattern? ?+? script}  1}
-        {{bind class}        {bind class ClassName pattern script}  1}
+        {{Form}              {bind tag ?pattern? ?+? script}  1}
+        {{bind class}        {bind Button <Return> {…}  ;# Tag = Widgetklasse, kein Subkommando class}  1}
         {{Rueckgabe}         {bei Abfrage: gebundenes Script oder leer}}
         {{Plus}              {Plus vor Script: an bestehendes Binding anhaengen}}
     }}
@@ -66,7 +66,7 @@ sections {
         {{Toplevel-Tag}      {z.B. .my -- das Toplevel-Fenster}}
         {{all-Tag}           {applikationsweit}}
         {{Reihenfolge}       {Widget -> Class -> Toplevel -> all (standardmaessig)}}
-        {{aendern}           {bindtags $w  customtag MyClass all}}
+        {{aendern}           {bindtags $w [list customtag MyClass all]}}
     }}
     {title "Beispiele" type code content {
         {bind .b <Button-1> { puts "klick auf %W bei (%x,%y)" }}

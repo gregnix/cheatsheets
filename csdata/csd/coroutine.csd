@@ -47,7 +47,7 @@ sections {
         {{yield ?val?}       {gibt val zurueck und wartet; Resume mit beliebigem Wert}}
         {{yieldto cmd args}  {ruft cmd direkt -- Resume-Wert ist cmd-Result}}
         {{Bsp yield}         {after 1000 [info coroutine]; yield   -- klassisches Sleep-1s-Idiom}}
-        {{Bsp yieldto}       {yieldto puts "log"   -- ruft puts direkt im Coro-Kontext auf}}
+        {{Bsp yieldto}       {yieldto puts log  -- puts im Aufrufer-Kontext, nicht im Coro}}
     }}
     {title "Asynchrones I/O Pattern" type code content {
         "proc readLines {chan} {"

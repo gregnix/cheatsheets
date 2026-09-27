@@ -15,7 +15,7 @@ sections {
     {title "upvar — Syntax" type table mono 0 content {
         {{Form}              {upvar ?level? otherVar myVar ?otherVar myVar …?}  1}
         {{Effekt}            {myVar zeigt auf dieselbe Speicherzelle wie otherVar}}
-        {{Kontext}           {nur in proc / namespace eval — nicht auf Top-Level}}
+        {{Kontext}           {upvar 1 braucht einen Aufrufer; upvar #0 / 0 geht auch auf Top-Level}}
         {{Arrays}            {otherVar = Arrayname; Zugriff myVar(index) nach upvar}}
     }}
     {title "upvar — level" type table mono 0 content {
@@ -61,7 +61,7 @@ sections {
     }}
     {title "Typische Fehler" type hint content {
         {uplevel: Script im Ziel-Scope parsen — variable Teile mit list bauen, nicht blind quoten.}
-        {upvar: nicht auf Top-Level; Namenskollision wenn myVar schon als Array existiert.}
+        {upvar 1 auf Top-Level scheitert; upvar #0 und upvar 0 gehen. Namenskollision wenn myVar schon Array ist.}
     }}
     {title "Hinweise" type list content {
         {trace + uplevel: Endlosschleifen möglich — wer triggert wen?}

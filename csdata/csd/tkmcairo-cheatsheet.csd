@@ -5,7 +5,7 @@ sections {
         {{Was}               {Cairo-gerenderte Tk-Widgets ueber tclmcairo}}
         {{Wie}               {ttk::label + photo image; off-screen Cairo -> topng/toppm}}
         {{Vorteil}           {Antialiased, Vector-Export (PDF/SVG/PS), kein tkpath}}
-        {{Anforderung}       {Tcl/Tk 8.6+, tclmcairo 0.3.3+ (0.3.5 fuer image_load/toppm)}}
+        {{Anforderung}       {Tcl/Tk 8.6+, tclmcairo 0.4.0}}
         {{Repo}              {github.com/gregnix/tkmcairo}}
     }}
     {title "Module-Uebersicht" type table mono 0 content {

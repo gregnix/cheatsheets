@@ -2,6 +2,31 @@
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 2026-09-24 — Editor, OS-Blätter, pdf4tcllib-Fonts
+
+**Affected:** App, `windows.csd`, rendering via `docir::tilepdf`.
+
+### Fixed
+
+- **`app/csd_editor.tcl`** — `package require Tk 8.6-` (Tcl 9). PDF-Export
+  ruft `csd_to_pdf.tcl --outdir out/pdf` mit vollem Dateipfad auf (vorher
+  Positionsargument `$outDir` und `make_cheatsheets.tcl` in der Meldung).
+  HTML ebenso `--outdir`. Dialoge mit `-parent .`. Laden über `csdload`.
+- **`csdata/csd/windows.csd`** — war Markdown (`invalid command name "|"`),
+  jetzt CSD (Windows/Outlook/Excel/Teams neben `windows-11.csd`).
+
+### Changed
+
+- **`app/csd_to_pdf.tcl`** — `--theme light|dark`, `--lang`, `pdf4tcl 0.9`.
+  Optionen gehen an `cheatsheet::fromDict`.
+- **`docir::tilepdf`** — Fonts über `pdf4tcllib::fonts::init -cid 1`, Text
+  über `unicode::safeText`. Tagged PDF (`-lang de-DE`), Metadaten, Bookmarks.
+  Ohne pdf4tcllib bleibt der alte TTF-Pfad.
+
+### Unaffected
+
+- CSD-Format, HTML-Themes, `auto/`-Sync. `cheatsheet` bleibt Adapter 0.1.
+
 ## 2026-05-14 — License unification under the Tcl License
 
 **Affected:** documentation only, no code changes.

@@ -42,9 +42,9 @@ sections {
         "}"
     }}
     {title "Doppelte class create" type code content {
-        {# Falle: zweite class create ueberschreibt SCHWEIGEND}
+        {# Falle: zweite class create FEHLT -- command already exists}
         {oo::class create Foo { variable x }}
-        {oo::class create Foo { method y {} {} }   ;# x ist WEG}
+        {# oo::class create Foo { method y {} {} }  ;# Fehler, kein stilles Reset}
         {# Best Practice: oo::class create + oo::define}
         {oo::class create Foo { variable x }}
         "oo::define Foo method y {} {"
@@ -120,7 +120,7 @@ sections {
         {{Class-Hierarchie}  {info class superclass C; info class subclasses C}}
         {{Mixins}            {info object mixins $obj}}
         {{isa}               {info object isa typeof $obj MyClass}}
-        {{Forwards}          {info object methodtype $obj method -- forward, slot, ...}}
+        {{Forwards}          {info class methodtype C method -- object-lokal: info object methodtype $obj m}}
     }}
     {title "Checkliste neue Klasse" type list content {
         {1. variable im class-Body deklarieren -- reicht fuer alle eigenen Methoden.}
@@ -133,7 +133,7 @@ sections {
     }}
     {title "Stolperfallen" type hint content {
         {Subklassen-Methode ohne variable-Deklaration -- erbt KEINE Sichtbarkeit der Parent-Variablen.}
-        {oo::class create zweimal: zweiter Aufruf RESETET die Klasse komplett, alle Methoden weg.}
+        {oo::class create zweimal: Fehler "command already exists" -- kein stilles Reset.}
         {next nur in Methoden mit gleichem Namen wie superclass-Methode -- sonst Tcl-Fehler.}
         {self vs $self: $self existiert NICHT -- nur self ist der Befehl. self namespace fuer Reflection.}
         {oo::define nach Instanzierung: aendert NACHTRAEGLICH -- alle Instanzen sehen neue Methoden.}

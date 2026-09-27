@@ -44,7 +44,7 @@ sections {
     {title "Selection" type table mono 1 content {
         {{Liste}             {.tv selection  ;# Liste IDs}}
         {{set}               {.tv selection set $id}}
-        {{add / remove}      {.tv selection add $id;  remove $id}}
+        {{add / remove}      {.tv selection add $id;  .tv selection remove $id}}
         {{toggle}            {.tv selection toggle $id}}
         {{<<TreeviewSelect>>} {bind .tv <<TreeviewSelect>> { ... }}}
         {{see}               {.tv see $id  ;# scrollt sichtbar}}

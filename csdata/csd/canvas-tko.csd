@@ -2,7 +2,7 @@ title    "tko::path -- Cheat Sheet"
 subtitle "Pfad-Canvas, flache Matrix, pdf4tcl cls=3"
 sections {
     {title "Überblick" type table mono 0 content {
-        {{Klasse}            {tko::path — anderes Canvas-Backend}}
+        {{Klasse}            {winfo class = TkoPath; Kommando tko::path}}
         {{pdf4tcl}           {CanvasDoTkoPathItem}}
         {{Prefix}            {kein p- wie bei tkpath — Namen teils wie klassisch}}
     }}
@@ -24,7 +24,7 @@ sections {
         {{pdf4tcl}           {Export erwartet flache Form für tko}}
     }}
     {title "Stroke (kritisch)" type table mono 0 content {
-        {{-stroke}           {immer Farbe setzen — leerer Stroke: Absturz/Risiko}  1}
+        {{-stroke}           {Default oft black; leer allein ok -- Risiko mit -fillopacity}}
         {{Vergleich}         {tkpath: leerer Stroke oft ok}}
         {{-fill}             {Füllung optional je nach Item}}
     }}

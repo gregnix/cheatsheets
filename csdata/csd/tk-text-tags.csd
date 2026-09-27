@@ -19,8 +19,8 @@ sections {
         {{N lines}           {insert + 1 lines}}
     }}
     {title "Style-Optionen" type table mono 1 content {
-        {{-foreground / -fg} {Vordergrund-Farbe}}
-        {{-background / -bg} {Hintergrund-Farbe}}
+        {{-foreground}       {Vordergrund-Farbe (nicht -fg: das ist -fgstipple)}}
+        {{-background}       {Hintergrund-Farbe (nicht -bg: das ist -bgstipple)}}
         {{-font}             {{Helvetica 12 bold}}}
         {{-underline}        {1 / 0}}
         {{-overstrike}       {1 / 0}}

@@ -24,9 +24,9 @@ sections {
     {title "Namespace-Argument" type table mono 1 content {
         {{Syntax}            {apply {{args} body ns} ?arg ...?}}
         {{Zweck}             {body wird in Namespace ns ausgeführt}  0}
-        {{global ns}         {apply {{x} {set ::g $x}} :: 42}}
-        {{eigener ns}        {apply {{x} {set y $x}} ::myns 5}}
-        {{Standard}          {ohne ns: aktueller Namespace}  0}
+        {{global ns}         {apply {{x} {set ::g $x} ::} 42}}
+        {{eigener ns}        {apply {{x} {set y $x} ::myns} 5}}
+        {{Standard}          {ohne ns: globaler Namespace ::}  0}
     }}
     {title "lmap mit Lambda" type code content {
         {# Elemente transformieren}
@@ -98,7 +98,7 @@ sections {
     {title "Vergleich proc vs apply" type table mono 0 content {
         {{proc}              {proc name {args} {body}  ;# global}  1}
         {{apply}             {apply {{args} body} ?arg?  ;# anonym}  1}
-        {{Sichtbarkeit}      {proc: global; apply: aktueller Scope}}
+        {{Sichtbarkeit}      {proc: global; apply ohne ns: ::}}
         {{Rekursion}         {apply: [self] nicht verfügbar -- nutze proc}}
         {{Performance}       {proc etwas schneller bei Wiederholung}}
         {{Tcl-Version}       {apply ab Tcl 8.5}}
@@ -115,8 +115,8 @@ sections {
         {{Arity}             {falsche Argzahl -> Fehler wie bei proc}}
         {{kein self}         {kein TclOO-[self]; [info level] geht im body}}
         {{var scope}         {upvar/uplevel relativ zum apply-Aufruf}}
-        {{Closures}          {eingebettete Werte -> dritter Listeneintrag}}
-        {{kein name}         {apply hat keinen Prozedurenamen -- stack zeigt {}}}
+        {{Closures}          {kein Closure-Slot; dritter Listeneintrag = Namespace}}
+        {{kein name}         {apply hat keinen Proc-Namen -- info level 0 beginnt mit apply}}
         {{String-Body}       {Wert einbetten mit "expr {\$x * $n}" -- oft kein Bytecode wie bei {}}}
     }}
 }

@@ -42,7 +42,7 @@ sections {
         {{-nocase}           {regexp -nocase {foo} $s}}
         {{-all}              {regexp -all {\d+} $s}}
         {{-inline}           {regexp -inline -all {\d+} $s}}
-        {{anchors}           {^ $ start/end  \b word boundary}  0}
+        {{anchors}           {^ $ start/end  \\y Wortgrenze (\\b ist Backspace)}  0}
         {{classes}           {\d \w \s \D \W \S}}
     }}
     {title "regsub" type table mono 1 content {

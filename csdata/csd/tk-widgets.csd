@@ -53,7 +53,7 @@ sections {
         {{Liste}             {ttk::style theme names}}
         {{Aktuelles}         {ttk::style theme use}}
         {{Wechseln}          {ttk::style theme use clam}}
-        {{Linux Default}     {clam (X11), default}}
+        {{Linux Default}     {X11: default (nicht clam)}}
         {{Win Default}       {vista, xpnative, winnative}}
         {{macOS Default}     {aqua}}
         {{Universal}         {alt, classic, default, clam}}

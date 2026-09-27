@@ -66,7 +66,7 @@ sections {
     }}
     {title "dict patterns" type table mono 1 content {
         {{default}           {set v [dict get $d k]  ;# error if missing}}
-        {{safe get}          {if {[dict exists $d k]} {dict get $d k}}}
+        {{safe get 9}        {dict getdef $d k default  -- Tcl 9.0}}
         {{with}              {dict with d { puts $key }}}
         {{nested set}        {dict set d a b c "val"}}
         {{auto incr}         {dict incr d hits  ;# creates if missing}}

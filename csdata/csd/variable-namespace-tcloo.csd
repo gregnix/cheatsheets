@@ -31,9 +31,8 @@ sections {
         {{Methoden Subklasse} {variable … explizit nötig für geerbte Namen}}
     }}
     {title "TclOO — Klassenvariable (geteilt)" type table mono 0 content {
-        {{classvariable}     {alle Instanzen teilen einen Wert — wenn vom Tcl/TclOO unterstützt}  1}
-        {{Tcl-Version}       {classvariable ggf. erst Tcl 8.7+ / neueres TclOO — Doku prüfen}}
-        {{Workaround}        {gemeinsamer State im Klassen-Objekt-Namespace oder Singleton}}
+        {{classvariable}     {kein TclOO-Core-Befehl in 8.6.18 / 9.0.4 -- oo::define hat classmethod/private}  1}
+        {{Workaround}        {State im Namespace des Klassenobjekts oder eigene TclOO-Erweiterung}}
     }}
     {title "Namenskollision" type table mono 0 content {
         {{Parent+Child}      {gleicher Slot-Name in superclass/subclass — Vorsicht}}
@@ -43,7 +42,7 @@ sections {
     {title "Namespace vs OO — Überblick" type table mono 0 content {
         {{::ns v}            {ein Wert pro Namespace (nicht pro Objekt)}}
         {{OO Instanz}        {variable im class body — ein Wert pro Objekt}}
-        {{OO Klasse}         {classvariable — ein geteilter Wert (wenn verfügbar)}}
+        {{OO Klasse}         {geteilte Werte: classvariable fehlt in 8.6.18 / 9.0.4; Workaround: Variable im Klassennamespace}}
     }}
     {title "Beispiele Namespace" type code content {
         {namespace eval cfg { variable debug 0 }}

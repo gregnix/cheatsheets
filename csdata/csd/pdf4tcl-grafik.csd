@@ -62,8 +62,7 @@ sections {
     {title "Pfade -- Polygon + Bezier" type code content {
         {# Polygon -- als Liste von Punkten}
         {$pdf polygon 100 300 150 280 200 300 175 350 125 350 -filled 1}
-        {# Bezier-Kurve gibt es als METHODE nicht in pdf4tcl -- Pfad ueber curveto in Pfad-API}
-        {# Workaround: line-Segmente fuer einfache Kurven, oder canvas-tkpath fuer komplexe Pfade}
+        {$pdf curve x1 y1 x2 y2 x3 y3   ;# Bezier (Kontrollpunkte + Endpunkt)}
     }}
     {title "Transformationen" type table mono 1 content {
         {{gsave}             {$pdf gsave  -- Transform-Stack push}}
@@ -110,7 +109,7 @@ sections {
     }}
     {title "Stolperfallen" type hint content {
         {gsave/grestore PAARWEISE -- Verschachteln OK, aber jedes gsave braucht ein grestore. Sonst leakt Transform auf Folgeseiten.}
-        {Y-Achse: Default ist Y-up (PDF Standard). Mit -orient true wird auf Y-down gestellt -- nicht mischen.}
+        {Y-Achse: Default -orient true (Y-down). -orient false = PDF-Y-up -- nicht mischen.}
         {setStrokeColor / setFillColor wirken auf NACHFOLGENDE draw-Befehle -- Reset nach jedem Element fuer Klarheit.}
         {pdf4tcl Farb-Bereich ist 0.0 - 1.0 -- 255-Eingaben werden NICHT validiert, ergeben einfach kraftloses ueberhelles Ergebnis.}
         {circle/oval mit -filled 1 ohne -stroke 0: zieht zusaetzlich Rand mit aktueller Strichfarbe. Explizit -stroke setzen.}

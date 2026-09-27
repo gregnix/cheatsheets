@@ -9,7 +9,7 @@ sections {
         {{-indices}          {sortierte Reihenfolge als Indizes der Originalliste}}
     }}
     {title "Vergleichsarten" type table mono 0 content {
-        {{-ascii}            {Byteweise (Default)}}
+        {{-ascii}            {Tcl-String/Codepoints (Default); Name "ascii" ist historisch}}
         {{-dictionary}       {natürliche Reihenfolge, Ziffernblöcke, oft für UI-Text}}
         {{-nocase}           {bei -ascii/-dictionary: Groß/Klein ignorieren}}
         {{-integer}          {numerisch ganzzahlig}}
@@ -28,7 +28,6 @@ sections {
         {{Beispiel}          {-stride 2: Paare {key val key val …} sortiert nach key}  0}
     }}
     {title "Weitere Optionen" type table mono 0 content {
-        {{-shuffle}          {zufällige Permutation (Fisher–Yates)}}
         {{-unique}           {alle Duplikate (lsort sortiert + dedupliziert in einem Schritt)}}
         {{-indices}          {Ergebnis ist Indexliste — Original unverändert nutzbar}}
     }}
@@ -42,11 +41,9 @@ sections {
         {lsort -indices -integer {10 2 33}}
         {lsort -unique -integer {3 1 2 1 3}   ;# -> {1 2 3} -- KEIN doppeltes lsort noetig}
         {lsort -command {apply {{a b} {string compare $a $b}}} $list}
-        {lsort -shuffle {a b c d}}
     }}
     {title "Hinweise" type list content {
         {lsearch -sorted und lsort müssen dieselben Vergleichsoptionen verwenden (-integer, -dictionary, -real, -ascii, -nocase …).}
         {-unique entfernt ALLE Duplikate -- lsort sortiert in einem Durchgang, sodass Duplikate adjazent werden und sofort entfernt sind. KEIN Vorsortieren noetig.}
-        {-shuffle: keine zusätzliche Sortieroption nötig; liefert eine zufällige Reihenfolge.}
     }}
 }

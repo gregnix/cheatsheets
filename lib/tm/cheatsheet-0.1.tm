@@ -34,15 +34,15 @@ namespace eval cheatsheet {
 #
 #   data: dict mit Keys title, subtitle, sections
 #   Jede section: dict mit title, type (table|code|hint|list), content, ?mono?
-proc cheatsheet::fromDict {outfile data} {
+proc cheatsheet::fromDict {outfile data args} {
     set sheets [::docir::csd::toSheets $data]
-    return [::docir::tilepdf::renderSheets $sheets $outfile]
+    return [::docir::tilepdf::renderSheets $sheets $outfile {*}$args]
 }
 
 # fromDicts: Liste von CSD-Dicts -> Multi-Sheet-PDF
-proc cheatsheet::fromDicts {outfile datalist} {
+proc cheatsheet::fromDicts {outfile datalist args} {
     set sheets [::docir::csd::toSheets $datalist]
-    return [::docir::tilepdf::renderSheets $sheets $outfile]
+    return [::docir::tilepdf::renderSheets $sheets $outfile {*}$args]
 }
 
 # ---------------------------------------------------------------------------

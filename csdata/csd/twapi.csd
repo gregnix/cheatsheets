@@ -22,9 +22,9 @@ sections {
     }}
     {title "System-Info" type code content {
         {twapi::get_os_description    ;# "Windows 11 Pro"}
-        {twapi::get_os_version        ;# {10 0 22631}}
+        {twapi::get_os_version        ;# {major minor spmajor spminor}}
         {twapi::get_computer_name}
-        {twapi::get_processor_arch    ;# amd64 / x86 / arm64}
+        {twapi::get_processor_info    ;# nicht get_processor_arch}
         {twapi::get_memory_info       ;# Dict mit RAM-Status}
         {twapi::get_system_uptime     ;# in Millisekunden}
     }}
@@ -47,9 +47,8 @@ sections {
         {registry values {HKEY_CURRENT_USER\Software\App}}
         {# Variante B: twapi_registry (mehr Features, andere API)}
         {package require twapi_registry}
-        {set h [twapi::reg_open_key HKLM "SOFTWARE\\Foo" -access read]}
-        {set v [twapi::reg_get_value $h Wert]}
-        {twapi::reg_close_key $h}
+        {set h [twapi::reg_key_open HKEY_LOCAL_MACHINE "SOFTWARE\\Foo"]}
+        {set v [twapi::reg_value $h Wert]}
     }}
     {title "Drucker" type code content {
         {package require twapi_printer}
@@ -57,8 +56,8 @@ sections {
         "foreach p $printers {"
         {    puts [dict get $p -name]}
         "}"
-        {set default [twapi::get_default_printer]}
-        {set info    [twapi::get_printer_info $printerName]}
+        {set printers [twapi::enumerate_printers]}
+        {# Default: Eintrag mit -default 1 -- kein get_default_printer}
     }}
     {title "WMI -- Win32_*" type code content {
         {package require twapi_wmi}

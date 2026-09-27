@@ -59,13 +59,13 @@ sections {
         {{Validierung}       {veraPDF: https://verapdf.org}}
     }}
     {title "Annotation Typen (pdf4tcl 0.9.4.23+)" type table mono 1 content {
-        {{Note}              {addAnnotNote x y w h text}}
+        {{Note}              {addAnnotNote x y w h -content text}}
         {{FreeText}          {addAnnotFreeText x y w h text}}
         {{Highlight}         {addAnnotHighlight x y w h}}
         {{StrikeOut}         {addAnnotStrikeOut x y w h}}
         {{Underline}         {addAnnotUnderline x y w h}}
         {{Line}              {addAnnotLine x1 y1 x2 y2}}
-        {{Stamp}             {addAnnotStamp x y w h text}}
+        {{Stamp}             {addAnnotStamp x y w h -name Draft -content text}}
     }}
     {title "AcroForm (Formularfelder)" type table mono 1 content {
         {{text}              {addForm text x y w h -id id -init "v"}}

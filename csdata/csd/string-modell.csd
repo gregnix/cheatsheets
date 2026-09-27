@@ -55,9 +55,10 @@ sections {
         {expr {0o17}              ;# 15}
         {expr {0b1010}            ;# 10}
         {# Strikt Int-Vergleich:}
-        {set s "0042"}
-        {if {$s eq "42"} { ... }  ;# FALSCH (string)}
+        {set s "42"}
+        {if {$s eq "42"} { ... }  ;# WAHR (string)}
         {if {$s == 42}  { ... }   ;# WAHR (numerisch)}
+        {# "0042" == 42: 8.6 oktal=34 (falsch); 9.0.4 wahr}
     }}
     {title "Vergleichs-Operatoren" type table mono 0 content {
         {{== / !=}           {NUMERISCH -- konvertiert ggf. zu Zahl}}
@@ -83,7 +84,7 @@ sections {
         {# Loesung: in Variablen halten OHNE staendigen Format-Wechsel}
     }}
     {title "Stolperfallen" type hint content {
-        {eq vs == verwechseln: $x == "0042" wahr (numerisch), $x eq "0042" falsch wenn $x = "42".}
+        {eq vs ==: "42" == 42 wahr; "0042" == 42 auf 8.6 falsch (oktal 34), auf 9.0.4 wahr. eq bleibt String.}
         {Listen mit Sonderzeichen: list-Befehl quotet automatisch -- selbst zusammenbauen via concat ist fehleranfaellig.}
         {Shimmering: list -> dict -> int -> list ... -- jeder Wechsel parst neu. Mit catch oder Tracing diagnostizieren.}
         {Variable expansion in {...}: NICHT moeglich. Wenn dynamisch noetig: format / subst / [list ...] verwenden.}

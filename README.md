@@ -63,8 +63,9 @@ tclsh app/csd_to_html.tcl
 # HTML for a single file
 tclsh app/csd_to_html.tcl pack.csd
 
-# PDF for all .csd files                  (output: out/)
+# PDF for all .csd files                  (output: out/pdf/)
 tclsh app/csd_to_pdf.tcl
+tclsh app/csd_to_pdf.tcl --theme dark pack.csd
 ```
 
 ## Creating a New Cheatsheet
@@ -123,8 +124,9 @@ tests/                Smoke tests
 | `docir::tilepdf`    | PDF output     | docir |
 | `docir::tilehtml`   | HTML output    | docir |
 | `docir::csdSource`  | CSD → Sheets   | docir |
-| `pdf4tcl` 0.9.4.25+ | PDF rendering  | external |
-| Tcl/Tk 8.6 or 9.x   | Runtime        | external |
+| `pdf4tcl` 0.9+          | PDF rendering  | [pdf4tcl](../pdf4tcl/) |
+| `pdf4tcllib` 0.6        | Fonts, Unicode, tagged PDF | [pdf4tcllib](../pdf4tcllib/) |
+| Tcl/Tk 8.6 or 9.x       | Runtime        | external |
 
 ## License
 

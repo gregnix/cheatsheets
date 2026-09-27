@@ -10,7 +10,8 @@ sections {
         {{prect}             {Rechteck mit optional abgerundeten Ecken}}
         {{circle}            {Kreis — oft -r Radius}}
         {{ellipse}           {Ellipse}}
-        {{pline}             {Polylinie / Bezier je nach Optionen}}
+        {{pline}             {Linie (zwei Punkte, Pfeile; kein Bezier)}}
+        {{polyline}          {Polylinie -- separat von pline}}
         {{ppolygon}          {Polygon}}
         {{path}              {SVG-ähnlicher Pfad}}
         {{ptext}             {Text — andere Font-Optionen als tk::canvas}}

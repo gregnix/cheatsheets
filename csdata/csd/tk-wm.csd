@@ -8,7 +8,7 @@ sections {
         {{deiconify}         {wm deiconify .w — wieder sichtbar}}
         {{minsize}           {wm minsize .w w h}}
         {{maxsize}           {wm maxsize .w w h}}
-        {{state}             {wm state .w  -- normal | iconic | withdrawn | zoomed; 'zoomed' nur Win/macOS, X11 via -fullscreen}}
+        {{state}             {wm state .w  -- normal | iconic | withdrawn | zoomed; zoomed nur Win/macOS; X11: wm attributes . -zoomed}}
         {{iconphoto}         {wm iconphoto .w $imageObj  -- Fenster-Icon setzen (modern, statt iconbitmap)}}
     }}
     {title "Dialoge & Ebenen" type table mono 1 content {

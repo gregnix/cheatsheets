@@ -1,4 +1,4 @@
-title    {tclmcairo 0.3.5 — Cheat Sheet}
+title    {tclmcairo 0.4.0 — Cheat Sheet}
 subtitle {Cairo 2D graphics for Tcl — github.com/gregnix/tclmcairo}
 sections {
     {title {Setup}  type code  content {
@@ -107,11 +107,9 @@ sections {
         {{Pool}            {max 64 simultaneous images; ids global across contexts}  0}
     }}
     {title {SVG Rendering}  type table  mono 1  content {
-        {{svg_file (0.3.4)} {$ctx svg_file id filename x y ?opts?   ;# nanosvg, embedded}}
-        {{svg_data (0.3.4)} {$ctx svg_data id svgstring x y ?opts?  ;# nanosvg from string}}
-        {{svg_file_luna}   {$ctx svg_file_luna id filename x y ?opts?  ;# lunasvg, HAVE_LUNASVG}}
-        {{svg_data_luna}   {$ctx svg_data_luna id svgstring x y ?opts?}}
-        {{svg_size_luna}   {$ctx svg_size_luna id filename -> {w h}}}
+        {{svg_file}        {$ctx svg_file filename x y ?opts?   ;# nanosvg, kein id-Arg}}
+        {{svg_data}        {$ctx svg_data svgstring x y ?opts?}}
+        {{lunasvg}         {nicht in tclmcairo-Kern -- separates tcllunasvg + image_from_argb32}}
         {{svg2cairo-0.1.tm} {tDOM postprocessor — CSS classes, <text>, <tspan>, <textPath> fallback}}
     }}
     {title {Blit / Layer Compositing}  type code  content {
@@ -177,6 +175,6 @@ sections {
         {clip_rect + push/pop replaces raise/lower in Plotchart-style charts.}
         {Image pool (0.3.5): for repeated draws of the same image (pan/zoom) — image_load + image_blit avoids disk I/O.}
         {toppm (0.3.5): ~10× faster than topng — use for Tk photo updates during animation.}
-        {SVG rendering: nanosvg embedded (always); lunasvg optional (HAVE_LUNASVG).}
+        {SVG rendering: nanosvg in-core (svg_file ohne id); lunasvg via tcllunasvg, nicht HAVE_LUNASVG.}
     }}
 }

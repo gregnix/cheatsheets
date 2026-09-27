@@ -4,7 +4,7 @@ sections {
     {title "Was sind Stubs?" type table mono 0 content {
         {{Problem}           {C-Erweiterung haengt an exakter Tcl-Version (ABI)}}
         {{Loesung}           {Stubs = Indirektion ueber Funktionstabelle}}
-        {{Effekt}            {Erweiterung laeuft mit Tcl 8.6, 8.7, 9.0 ohne Re-Compile}}
+        {{Effekt}            {kein Link gegen eine Tcl-so; ein Binary fuer 8.6 und 9 nur wenn die ABI passt}}
         {{Kosten}            {minimaler Overhead (1 Pointer-Lookup pro API-Call)}}
         {{Sichtbar}          {ldd ext.so zeigt KEIN libtcl mehr}}
     }}
@@ -42,22 +42,30 @@ sections {
         {{ohne Stubs}        {-ltcl8.6 + ldd-Bindung an Version}}
     }}
     {title "Tcl_Size (TIP 538)" type code content {
-        {/* Header-Shim fuer 8.6-/9-Quellen */}
+        {/* Offizieller Shim; Guard TCL_SIZE_MAX, nicht Tcl_Size. */}
         {#include <tcl.h>}
-        {#ifndef Tcl_Size}
-        {  typedef int Tcl_Size;}
+        {#ifndef TCL_SIZE_MAX}
+        {# define Tcl_GetSizeIntFromObj Tcl_GetIntFromObj}
+        {# define TCL_SIZE_MAX INT_MAX}
+        {# ifndef Tcl_Size}
+        {    typedef int Tcl_Size;}
+        {# endif}
+        {# define TCL_SIZE_MODIFIER ""}
         {#endif}
-        {/* Funktion mit Tcl_Size-Parameter */}
-        "int MyCmd(ClientData cd, Tcl_Interp *ip, Tcl_Size objc, Tcl_Obj *const objv[]) {"
+        {/* TEA/tclconfig aktuell: Tcl_Size kommt vom Build, typedef oft unnoetig */}
+        {/* Signatur mit Tcl_Size objc: nur an Tcl_CreateObjCommand2 uebergeben */}
+        "int MyCmd2(ClientData cd, Tcl_Interp *ip, Tcl_Size objc, Tcl_Obj *const objv[]) {"
         {    /* objc, listLength, indices: alle Tcl_Size in Tcl 9 */}
         {    return TCL_OK;}
         "}"
     }}
     {title "Befehle registrieren" type code content {
-        {/* Klassisch (Tcl 8.6 + 9 ok): */}
+        {/* Klassisch: int objc -- Tcl_CreateObjCommand (8.6 und 9) */}
+        {int MyCmd(ClientData cd, Tcl_Interp *ip, int objc, Tcl_Obj *const objv[]) { ... }}
         {Tcl_CreateObjCommand(interp, "myext::cmd", MyCmd, NULL, NULL);}
-        {/* Tcl 9 nativ (mit Tcl_Size): */}
-        {Tcl_CreateObjCommand2(interp, "myext::cmd", MyCmd, NULL, NULL);}
+        {/* Tcl 9: Tcl_Size objc -- nur Tcl_CreateObjCommand2 (nicht dieselbe Proc) */}
+        {int MyCmd2(ClientData cd, Tcl_Interp *ip, Tcl_Size objc, Tcl_Obj *const objv[]) { ... }}
+        {Tcl_CreateObjCommand2(interp, "myext::cmd", MyCmd2, NULL, NULL);}
         {/* Ensemble: */}
         {Tcl_Namespace *ns = Tcl_CreateNamespace(interp, "myext", NULL, NULL);}
         {Tcl_CreateEnsemble(interp, "myext", ns, 0);}
@@ -81,5 +89,6 @@ sections {
         {Tcl_InitStubs("8.6") matcht Tcl 9 NICHT -- "8.6-" verwenden fuer 8.6+9-Kompatibilitaet.}
         {libtclstub*.a beim LINKEN angeben (nicht libtcl*.so) -- sonst doch dynamische Bindung.}
         {Mix MinGW-Stub mit MSVC-Build: undefined reference _snprintf etc. -- konsistent eine Toolchain.}
+        {Tcl 9 bricht ABI (Tcl_Size, Encoding): Stubs ersetzen kein Re-Compile, wenn die Signaturen anders sind.}
     }}
 }

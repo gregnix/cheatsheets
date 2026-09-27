@@ -1,10 +1,10 @@
-title    "pdf4tcllib 0.2 -- Cheat Sheet"
+title    "pdf4tcllib 0.6.5 -- Cheat Sheet"
 subtitle "fonts, page::context, text, table, drawing, form"
 sections {
     {title "setup" type code content {
         {tcl::tm::path add /path/to/lib}
-        {package require pdf4tcllib 0.2}
-        {pdf4tcllib::fonts::init  ;# find TTF fonts}
+        {package require pdf4tcllib 0.6}
+        {pdf4tcllib::fonts::init -cid 1}
         {set ctx [pdf4tcllib::page::context a4 -margin 20 -orient true]}
         {set pdf [::pdf4tcl::new %AUTO% -paper a4 -orient true]}
         {$pdf startPage}
@@ -20,9 +20,9 @@ sections {
         {{SY}                {dict get $ctx SY  ;# orient y-factor}}
     }}
     {title "fonts" type table mono 1 content {
-        {{init}              {pdf4tcllib::fonts::init}}
+        {{init}              {pdf4tcllib::fonts::init ?-cid 1?  ;# Default -cid 0}}
         {{setFont}           {pdf4tcllib::fonts::setFont $pdf 12}}
-        {{setFont style}     {fonts::setFont $pdf 12 Helvetica bold}}
+        {{setFont style}     {fonts::setFont $pdf 12 Helvetica Bold}}
         {{fontSans}          {pdf4tcllib::fonts::fontSans}}
         {{fontSansBold}      {pdf4tcllib::fonts::fontSansBold}}
         {{fontMono}          {pdf4tcllib::fonts::fontMono}}

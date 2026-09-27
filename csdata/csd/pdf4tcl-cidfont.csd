@@ -77,8 +77,8 @@ sections {
         {{Workaround}        {Text vorher selbst reorderen + zeichnen}}
     }}
     {title "Mit pdf4tcllib::unicode::safeText" type code content {
-        {package require pdf4tcllib 0.2}
-        {pdf4tcllib::fonts::init   ;# legt automatisch CID-DejaVu an}
+        {package require pdf4tcllib 0.6}
+        {pdf4tcllib::fonts::init -cid 1}
         {set sans [pdf4tcllib::fonts::fontSans]   ;# liefert cidSans}
         {$pdf setFont 11 $sans}
         {pdf4tcllib::unicode::safeText $pdf "α + β = γ" -x 50 -y 700}

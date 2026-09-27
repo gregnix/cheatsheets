@@ -23,8 +23,8 @@ sections {
         ""
         {# 4. Commit + tag}
         {git add -A}
-        {git commit -m "0.9.4.25: ISO B/C paper, write -chan"}
-        {git tag -a v0.9.4.25 -m "0.9.4.25"}
+        {git commit -m "1.2.0: release notes"}
+        {git tag -a v1.2.0 -m "1.2.0"}
         ""
         {# 5. Push}
         {git push origin master --tags}

@@ -14,8 +14,8 @@ sections {
         {{-database / -db}   {Datenbank}}
         {{-user}             {Login}}
         {{-password / -passwd} {Passwort}}
-        {{-ssl-key / -ssl-cert / -ssl-ca} {TLS-Zertifikate}}
-        {{-encoding}         {utf8mb4 (empfohlen) | utf8 | latin1}}
+        {{-ssl_key / -ssl_cert / -ssl_ca} {TLS (Underscores; auch -ssl_capath -ssl_cipher)}}
+        {{-encoding}         {nur utf-8 -- Server-Charset per SET NAMES utf8mb4}}
     }}
     {title "Standard-Workflow" type code content {
         {# WICHTIG: Jedes execute liefert ein Resultset -- auch bei INSERT. Immer schliessen.}
@@ -64,9 +64,9 @@ sections {
         {$rs close; $stmt close}
     }}
     {title "Charset / Collation" type code content {
-        {# Bei Connect explizit setzen:}
-        {set db [tdbc::mysql::connection new ... -encoding utf8mb4]}
-        {# In SQL nochmal pruefen:}
+        {# Connect-Encoding ist utf-8; Server-Charset extra:}
+        {set db [tdbc::mysql::connection new ... -encoding utf-8]}
+        {# In SQL:}
         {$db allrows "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci"}
         {# Beim Schema-Anlegen:}
         {$db allrows "CREATE TABLE t (...) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"}

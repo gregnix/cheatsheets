@@ -23,6 +23,7 @@ sections {
         {$pdf startPage}
         {$pdf setFont 14 Helvetica-Bold}
         {$pdf text "Titel" -x 50 -y 800}
+        {$pdf endPage}
         {$pdf write -file demo.pdf}
         {$pdf destroy}
     }}
